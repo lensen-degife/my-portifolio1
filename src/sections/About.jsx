@@ -1,8 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { Code2, FolderGit2, Award, GraduationCap, Terminal, User } from 'lucide-react';
-import { FloatingDiamond, FloatingRing, SparkleStar, GridLines } from '../components/Decorations';
-import ScrollEliminate, { ScrollLayer } from '../components/ScrollEliminate';
-import TiltCard from '../components/TiltCard';
+import { GraduationCap, Code2, FolderGit2, Award } from 'lucide-react';
+import { revealBlock, staggerItem } from '../utils/motion';
 
 const stats = [
   {
@@ -34,196 +32,95 @@ const stats = [
 export default function About() {
   const shouldReduceMotion = useReducedMotion();
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const statItemVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.65, ease: 'easeOut' },
-    },
-  };
-
   return (
     <section
       id="about"
-      className="relative w-full py-24 md:py-32 bg-transparent overflow-hidden font-sans text-[#5C5A55] dark:text-[#A8A49C] transition-colors duration-300"
+      className="py-20 sm:py-28 font-sans bg-[#f8f8f3] text-ink border-t border-black/15 transition-colors duration-200"
     >
-      {/* Technical Background Grid Lines */}
-      <GridLines />
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Heading */}
+        <motion.div
+          {...revealBlock(shouldReduceMotion)}
+          className="mb-12 sm:mb-16 pb-6 border-b border-black/15"
+        >
+          <p className="font-mono text-xs uppercase tracking-widest text-[#2f5bb8] mb-2.5">
+            02 // Background & Focus
+          </p>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-black tracking-tight">
+            Background & Approach
+          </h2>
+        </motion.div>
 
-      {/* --- BACKGROUND GLOWS - soft warm neutral --- */}
-      <motion.div
-        animate={
-          shouldReduceMotion
-            ? false
-            : { scale: [1, 1.07, 1], opacity: [0.35, 0.55, 0.35] }
-        }
-        transition={{ repeat: Infinity, duration: 8.5, ease: 'easeInOut' }}
-        className="absolute top-1/2 left-0 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-[#E5E2DB]/50 dark:bg-[#2D2C28]/40 opacity-30 sm:opacity-50 rounded-full blur-[80px] sm:blur-[120px] -translate-y-1/2 -translate-x-1/3 pointer-events-none transition-colors duration-300"
-      />
-      <div className="absolute bottom-0 right-0 w-[260px] sm:w-[400px] h-[260px] sm:h-[400px] bg-[#EEECE6]/60 dark:bg-[#292825]/40 opacity-30 sm:opacity-50 rounded-full blur-[70px] sm:blur-[100px] translate-x-1/4 pointer-events-none transition-colors duration-300" />
-
-      {/* --- MODERN DECORATIONS --- */}
-      <FloatingRing
-        className="top-12 sm:top-20 right-[5%] sm:right-[12%]"
-        size="md"
-        duration={6}
-      />
-
-      <FloatingDiamond
-        className="bottom-10 sm:bottom-16 left-[4%] sm:left-[8%]"
-        size="md"
-        duration={4}
-      />
-
-      <SparkleStar
-        className="top-28 left-[8%] sm:left-[15%]"
-        size="sm"
-        delay={0.5}
-      />
-      <SparkleStar
-        className="bottom-24 right-[8%] sm:right-[14%]"
-        size="md"
-        delay={1.2}
-      />
-
-      {/* --- CONTENT CONTAINER --- */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-20">
-        {/* Section Pill Badge & Header with Scroll Elimination */}
-        <ScrollEliminate preset="header" className="flex flex-col items-center text-center mb-16 md:mb-20">
+        {/* 2-Column Editorial Grid */}
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left Column: Narrative Dossier */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.55, ease: 'easeOut' }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EEECE6] dark:bg-[#292825] border border-[#E5E2DB] dark:border-[#383632] shadow-xs mb-4"
+            {...revealBlock(shouldReduceMotion, { y: 28, delay: 0.1, duration: 0.8 })}
+            className="lg:col-span-7 space-y-6"
           >
-            <User size={14} className="text-[#8A857C] dark:text-[#B0ABA1] animate-pulse" />
-            <span className="text-xs uppercase tracking-widest font-semibold text-[#2C2C2A] dark:text-[#EEECE6]">
-              Get To Know Me
-            </span>
+            <div className="p-6 sm:p-9 bg-[#f6f5ee]/70 border border-black/15 rounded-[4px]">
+              <h3 className="font-serif text-2xl sm:text-3xl font-normal text-black mb-5">
+                How I Work & Learn
+              </h3>
+
+              <div className="space-y-4 text-base leading-relaxed text-black/70 font-sans">
+                <p>
+                  I am <strong className="font-medium text-black">Lensen Degife</strong>, a full-stack developer and a{' '}
+                  <span className="text-[#2f5bb8] font-medium">
+                    3rd-year Computer Science student at Addis Ababa University
+                  </span>
+                  . I enjoy building practical software that solves real problems with clean, scalable, and maintainable code.
+                </p>
+
+                <p>
+                  My work spans web and mobile applications, RESTful APIs, and database design. Whether developing responsive user interfaces in React or building backend services with Node.js and Spring Boot, I pay close attention to structure, usability, and performance.
+                </p>
+
+                <p>
+                  Outside of university coursework, I continuously practice data structures and algorithms on LeetCode, explore modern developer tools, and collaborate on open-source projects.
+                </p>
+              </div>
+
+              {/* Research Methodology Monospace Note */}
+              <div className="mt-8 pt-6 border-t border-black/15 font-mono text-xs text-black/60 flex items-center justify-between">
+                <span>Focus: Full-Stack & Backend Systems</span>
+                <span className="text-[#2f5bb8]">Addis Ababa, Ethiopia</span>
+              </div>
+            </div>
           </motion.div>
 
-          <motion.h2
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.65, delay: 0.1, ease: 'easeOut' }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1A1A18] dark:text-[#FAF9F6] tracking-tight mb-4"
-          >
-            About <span className="text-[#8A857C] dark:text-[#B0ABA1]">Me</span>
-          </motion.h2>
-
-          <motion.p
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.65, delay: 0.2, ease: 'easeOut' }}
-            className="text-[#5C5A55] dark:text-[#A8A49C] max-w-2xl text-base sm:text-lg font-light leading-relaxed"
-          >
-            Passionate full-stack developer bridging computer science foundations with modern digital product experiences.
-          </motion.p>
-        </ScrollEliminate>
-
-        {/* 2-Column Content Grid: Left column pinned (Eduard Bodak sticky narrative) */}
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-start">
-          {/* Left Column: Biography & Tech Stack (sticky on desktop) with Scroll Elimination */}
-          <div className="lg:col-span-7 lg:sticky lg:top-28">
-            <ScrollEliminate preset="card" className="flex flex-col space-y-6">
-              <motion.div
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 35 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.7, ease: 'easeOut' }}
-                className="w-full flex flex-col space-y-6"
-              >
-                <TiltCard
-                  maxTilt={3}
-                  lift={-4}
-                  scale={1.008}
-                  className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-[#FAF9F6] dark:bg-[#1F1E1B] border border-[#E5E2DB] dark:border-[#2D2C28] shadow-md shadow-black/5 dark:shadow-black/20 hover:border-[#8A857C]/40 dark:hover:border-[#B0ABA1]/40 transition-colors duration-300"
-                >
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#1A1A18] dark:text-[#FAF9F6] mb-4 flex items-center gap-2.5 sm:gap-3">
-                    <Terminal size={22} className="text-[#8A857C] dark:text-[#B0ABA1] flex-shrink-0" />
-                    Engineering with Purpose
-                  </h3>
-
-                  <ScrollLayer rate="text">
-                    <p className="text-[#5C5A55] dark:text-[#A8A49C] text-sm sm:text-base lg:text-lg leading-relaxed font-light mb-4">
-                      I am <span className="text-[#1A1A18] dark:text-[#FAF9F6] font-medium">Lensen Degife</span>, a full-stack developer and a{' '}
-                      <span className="text-[#8A857C] dark:text-[#B0ABA1] font-medium">
-                        3rd-year Computer Science student at Addis Ababa University
-                      </span>
-                      . I thrive on translating intricate problems into clean, scalable, and responsive software architectures.
-                    </p>
-
-                    <p className="text-[#5C5A55] dark:text-[#A8A49C] text-sm sm:text-base lg:text-lg leading-relaxed font-light mb-4">
-                      My work spans end-to-end web & mobile applications, RESTful microservices, and database optimization. From designing responsive React frontends to architecting robust Node.js and Spring Boot backends, I bring care to every layer of the stack.
-                    </p>
-
-                    <p className="text-[#5C5A55] dark:text-[#A8A49C] text-sm sm:text-base lg:text-lg leading-relaxed font-light">
-                      Beyond coursework, I am continuously refining my analytical thinking through competitive programming on LeetCode and collaborating on open-source projects.
-                    </p>
-                  </ScrollLayer>
-                </TiltCard>
-              </motion.div>
-            </ScrollEliminate>
-          </div>
-
-          {/* Right Column: Glassmorphic Stat Cards with Layered Elimination & 3D Tilt */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.05 }}
-            className="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-3.5 sm:gap-4"
-          >
-            {stats.map((stat) => {
+          {/* Right Column: Quantitative Telemetry Cards */}
+          <div className="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-4">
+            {stats.map((stat, index) => {
               const Icon = stat.icon;
               return (
-                <ScrollEliminate key={stat.label} preset="card" className="w-full">
-                  <motion.div variants={statItemVariants} className="w-full">
-                    <TiltCard
-                      maxTilt={6}
-                      lift={-5}
-                      scale={1.015}
-                      className="p-4 sm:p-6 rounded-2xl bg-[#FAF9F6] dark:bg-[#1F1E1B] border border-[#E5E2DB] dark:border-[#2D2C28] hover:border-[#8A857C]/40 dark:hover:border-[#B0ABA1]/40 shadow-sm shadow-black/5 transition-all duration-300 flex items-center gap-3.5 sm:gap-5 group cursor-default"
-                    >
-                      <ScrollLayer rate="image">
-                        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EEECE6] dark:bg-[#292825] border border-[#E5E2DB] dark:border-[#383632] flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:border-[#8A857C]/40 dark:group-hover:border-[#B0ABA1]/40 transition-all duration-300 shadow-xs">
-                          <Icon size={24} className="text-[#8A857C] dark:text-[#B0ABA1]" />
-                        </div>
-                      </ScrollLayer>
-                      <ScrollLayer rate="text">
-                        <div>
-                          <div className="text-xl sm:text-2xl md:text-3xl font-bold text-[#1A1A18] dark:text-[#FAF9F6] tracking-tight group-hover:text-[#8A857C] dark:group-hover:text-[#B0ABA1] transition-colors">
-                            {stat.value}
-                          </div>
-                          <div className="text-xs sm:text-sm font-medium text-[#1A1A18] dark:text-[#FAF9F6] mt-0.5">
-                            {stat.label}
-                          </div>
-                          <div className="text-xs text-[#9B9890] dark:text-[#78756E] font-light mt-0.5">
-                            {stat.sub}
-                          </div>
-                        </div>
-                      </ScrollLayer>
-                    </TiltCard>
-                  </motion.div>
-                </ScrollEliminate>
+                <motion.div
+                  key={stat.label}
+                  {...staggerItem(shouldReduceMotion, index, 0.12)}
+                  className="p-5 sm:p-6 bg-[#f6f5ee]/60 border border-black/15 rounded-[4px] hover:bg-[#f6f5ee] hover:-translate-y-0.5 transition-[transform,background-color] duration-300 ease-out"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-mono text-xs uppercase tracking-wider text-[#2f5bb8]">
+                      0{index + 1}
+                    </span>
+                    <Icon size={16} className="text-black/50" />
+                  </div>
+
+                  <div className="text-3xl sm:text-4xl font-serif font-normal text-black mb-1">
+                    {stat.value}
+                  </div>
+
+                  <div className="font-sans text-sm font-medium text-black mb-0.5">
+                    {stat.label}
+                  </div>
+
+                  <div className="font-mono text-[11px] text-black/50">
+                    {stat.sub}
+                  </div>
+                </motion.div>
               );
             })}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

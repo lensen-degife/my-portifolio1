@@ -1,252 +1,70 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
-  --font-sans: 'Noto Serif Ethiopic', serif;
-  --font-serif: 'Noto Serif Ethiopic', serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-serif: "Martina Plantijn", "EB Garamond", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "ABCDiatype", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Fragment Mono", "JetBrains Mono", monospace;
+
+  /* AfterQuery Research Official Palette */
+  --color-bg: #f8f8f3;
+  --color-bg-alt: #f6f5ee;
+  --color-ink: #000000;
+  --color-inverse: #ffffff;
+
+  /* AfterQuery Marks & Accents */
+  --color-mark-blue: #2f5bb8;
+  --color-chart-blue: #2d4995;
+  --color-accent-green: #026340;
+  --color-mark-green: #1d9b54;
+  --color-accent-gold: #e8a85f;
+  --color-mark-gold: #ceaf5c;
+  --color-accent-taupe: #af9888;
+  --color-mark-brown: #9b5b23;
+  --color-mark-ink: #393939;
+
+  /* Semantic Aliases for AfterQuery Aesthetic */
+  --color-paper: #f8f8f3;
+  --color-cream: #f6f5ee;
+  --color-hairline: rgba(0, 0, 0, 0.15);
+  --color-muted: rgba(0, 0, 0, 0.6);
+  --color-accent: #2f5bb8;
+
+  /* AfterQuery Signature Brand Easing */
+  --ease-brand: cubic-bezier(0.23, 0.98, 0.56, 1);
 }
 
 @layer base {
   *, ::before, ::after {
-    font-family: 'Noto Serif Ethiopic', serif;
-  }
-
-  button, input, optgroup, select, textarea {
-    font-family: 'Noto Serif Ethiopic', serif;
+    border-color: rgba(0, 0, 0, 0.15);
   }
 
   html {
+    color-scheme: light;
     scroll-padding-top: 5rem;
-    background-color: #F7F6F3;
-    color: #5C5A55;
-    font-family: 'Noto Serif Ethiopic', serif;
+    background-color: #f8f8f3;
+    color: #000000;
+    font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
   }
 
-  /* Only enable CSS smooth scrolling on desktop devices with mouse/trackpad pointer.
-     On mobile touch devices (iOS Safari & iOS Chrome), native touch momentum physics
-     must not conflict with CSS smooth scroll to prevent scrolling freezes. */
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
     }
   }
 
-  html.dark {
-    background-color: #161614;
-    color: #A8A49C;
-  }
-
   body {
-    font-family: 'Noto Serif Ethiopic', serif;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #F7F6F3;
-    color: #5C5A55;
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-
-  html.dark body {
-    background-color: #161614;
-    color: #A8A49C;
+    background-color: #f8f8f3;
+    color: #000000;
+    line-height: 1.5;
   }
 
   ::selection {
-    background-color: #E5E2DB;
-    color: #1A1A18;
-  }
-
-  html.dark ::selection {
-    background-color: #383632;
-    color: #FAF9F6;
-  }
-}
-
-/* Faint technical dot grid for warm stone portfolio */
-.faint-dot-grid {
-  background-image: radial-gradient(rgba(138, 133, 124, 0.28) 1.2px, transparent 1.2px);
-  background-size: 28px 28px;
-}
-
-@media (min-width: 640px) {
-  .faint-dot-grid {
-    background-size: 24px 24px;
-    background-image: radial-gradient(rgba(138, 133, 124, 0.28) 1.2px, transparent 1.2px);
-  }
-}
-
-html.dark .faint-dot-grid {
-  background-image: radial-gradient(rgba(250, 249, 246, 0.12) 1.2px, transparent 1.2px);
-}
-
-@media (min-width: 640px) {
-  html.dark .faint-dot-grid {
-    background-image: radial-gradient(rgba(250, 249, 246, 0.14) 1.2px, transparent 1.2px);
-  }
-}
-
-/* Technical arched grid lines for warm stone portfolio */
-.technical-grid-lines {
-  background-image:
-    repeating-radial-gradient(
-      circle at 50% calc(100% + 1500px),
-      transparent 0,
-      transparent 143px,
-      rgba(175, 170, 160, 0.42) 144px,
-      transparent 145px
-    ),
-    repeating-radial-gradient(
-      circle at 50% calc(100% + 1500px),
-      transparent 0,
-      transparent 35px,
-      rgba(200, 196, 187, 0.28) 36px,
-      transparent 37px
-    ),
-    repeating-linear-gradient(
-      to right,
-      rgba(175, 170, 160, 0.42) 0,
-      rgba(175, 170, 160, 0.42) 1px,
-      transparent 1px,
-      transparent 144px
-    ),
-    repeating-linear-gradient(
-      to right,
-      rgba(200, 196, 187, 0.28) 0,
-      rgba(200, 196, 187, 0.28) 1px,
-      transparent 1px,
-      transparent 36px
-    );
-}
-
-@media (min-width: 640px) {
-  .technical-grid-lines {
-    background-image:
-      repeating-radial-gradient(
-        circle at 50% calc(100% + 2000px),
-        transparent 0,
-        transparent 175px,
-        rgba(170, 165, 155, 0.46) 176px,
-        transparent 177px
-      ),
-      repeating-radial-gradient(
-        circle at 50% calc(100% + 2000px),
-        transparent 0,
-        transparent 43px,
-        rgba(195, 190, 180, 0.30) 44px,
-        transparent 45px
-      ),
-      repeating-linear-gradient(
-        to right,
-        rgba(170, 165, 155, 0.46) 0,
-        rgba(170, 165, 155, 0.46) 1px,
-        transparent 1px,
-        transparent 176px
-      ),
-      repeating-linear-gradient(
-        to right,
-        rgba(195, 190, 180, 0.30) 0,
-        rgba(195, 190, 180, 0.30) 1px,
-        transparent 1px,
-        transparent 44px
-      );
-  }
-}
-
-html.dark .technical-grid-lines {
-  background-image:
-    repeating-radial-gradient(
-      circle at 50% calc(100% + 1500px),
-      transparent 0,
-      transparent 143px,
-      rgba(250, 249, 246, 0.09) 144px,
-      transparent 145px
-    ),
-    repeating-radial-gradient(
-      circle at 50% calc(100% + 1500px),
-      transparent 0,
-      transparent 35px,
-      rgba(250, 249, 246, 0.045) 36px,
-      transparent 37px
-    ),
-    repeating-linear-gradient(
-      to right,
-      rgba(250, 249, 246, 0.09) 0,
-      rgba(250, 249, 246, 0.09) 1px,
-      transparent 1px,
-      transparent 144px
-    ),
-    repeating-linear-gradient(
-      to right,
-      rgba(250, 249, 246, 0.045) 0,
-      rgba(250, 249, 246, 0.045) 1px,
-      transparent 1px,
-      transparent 36px
-    );
-}
-
-@media (min-width: 640px) {
-  html.dark .technical-grid-lines {
-    background-image:
-      repeating-radial-gradient(
-        circle at 50% calc(100% + 2000px),
-        transparent 0,
-        transparent 175px,
-        rgba(250, 249, 246, 0.09) 176px,
-        transparent 177px
-      ),
-      repeating-radial-gradient(
-        circle at 50% calc(100% + 2000px),
-        transparent 0,
-        transparent 43px,
-        rgba(250, 249, 246, 0.045) 44px,
-        transparent 45px
-      ),
-      repeating-linear-gradient(
-        to right,
-        rgba(250, 249, 246, 0.09) 0,
-        rgba(250, 249, 246, 0.09) 1px,
-        transparent 1px,
-        transparent 176px
-      ),
-      repeating-linear-gradient(
-        to right,
-        rgba(250, 249, 246, 0.045) 0,
-        rgba(250, 249, 246, 0.045) 1px,
-        transparent 1px,
-        transparent 44px
-      );
-  }
-}
-
-/* View Transition: Liquid Drop from Above Corner */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-old(root) {
-  z-index: 1;
-}
-
-::view-transition-new(root) {
-  z-index: 9999;
-}
-
-/* Temporarily disable CSS transitions during snapshot capture so theme colors are instantaneous */
-html.theme-transitioning,
-html.theme-transitioning *,
-html.theme-transitioning *::before,
-html.theme-transitioning *::after {
-  transition: none !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(root),
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none !important;
+    background-color: #2f5bb8;
+    color: #ffffff;
   }
 }

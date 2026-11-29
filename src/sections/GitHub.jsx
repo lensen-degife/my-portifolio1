@@ -6,14 +6,11 @@ import {
   Star,
   BookMarked,
   Flame,
+  ArrowUpRight,
 } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import { GitHubCalendar } from 'react-github-calendar';
-import SectionHeading from '../components/SectionHeading';
-import { useTheme } from '../context/ThemeContext';
-import { FloatingDiamond, FloatingRing, SparkleStar, GridLines } from '../components/Decorations';
-import ScrollEliminate from '../components/ScrollEliminate';
-import TiltCard from '../components/TiltCard';
+import { revealBlock, staggerItem } from '../utils/motion';
 
 const GITHUB_USERNAME = 'lensen-degife';
 
@@ -107,19 +104,19 @@ const statItems = [
   {
     key: 'totalCommits',
     label: 'Total Contributions',
-    sublabel: 'in the last year',
+    sublabel: 'in the past year',
     icon: GitCommit,
   },
   {
     key: 'streak',
     label: 'Current Streak',
-    sublabel: 'days continuous coding',
+    sublabel: 'continuous coding days',
     icon: Flame,
   },
   {
     key: 'publicRepos',
     label: 'Public Repositories',
-    sublabel: 'open source code',
+    sublabel: 'open source codebases',
     icon: BookMarked,
   },
   {
@@ -138,183 +135,118 @@ const statItems = [
 
 export default function GitHub() {
   const { stats, loading } = useGitHubData(GITHUB_USERNAME);
-  const { theme } = useTheme();
   const shouldReduceMotion = useReducedMotion();
 
-  // Contribution graph theme: warm soft stone to charcoal
+  // AfterQuery calendar theme: warm paper ivory to deep cobalt blue
   const calendarTheme = {
-    dark: ['#282724', '#42403B', '#78756E', '#B0ABA1', '#FAF9F6'],
-    light: ['#EEECE6', '#C8C4BB', '#8A857C', '#5C5A55', '#2C2C2A'],
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.08,
-      },
-    },
-  };
-
-  const statItemVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.65, ease: 'easeOut' },
-    },
+    light: ['#f6f5ee', '#d4e0fa', '#8cb0f5', '#457ce4', '#2f5bb8'],
   };
 
   return (
-    <section id="github" className="relative w-full py-24 md:py-32 bg-transparent overflow-hidden text-[#5C5A55] dark:text-[#A8A49C] transition-colors duration-300">
-      {/* Technical Background Grid Lines */}
-      <GridLines />
+    <section
+      id="github"
+      className="py-20 sm:py-28 font-sans bg-[#f8f8f3] text-ink border-t border-black/15 transition-colors duration-200"
+    >
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <motion.div
+          {...revealBlock(shouldReduceMotion)}
+          className="mb-12 sm:mb-16 pb-6 border-b border-black/15"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-widest text-[#2f5bb8] mb-2.5">
+                05 // Open Source & GitHub
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-black tracking-tight">
+                Activity & Contributions
+              </h2>
+            </div>
+            <a
+              href={`https://github.com/${GITHUB_USERNAME}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#2f5bb8] hover:underline"
+            >
+              <span>@{GITHUB_USERNAME}</span>
+              <ArrowUpRight size={13} />
+            </a>
+          </div>
+          <p className="mt-4 text-black/60 text-base sm:text-lg max-w-2xl font-normal leading-relaxed">
+            Open-source repositories, personal projects, and code contributions on GitHub.
+          </p>
+        </motion.div>
 
-      {/* Background glow - soft warm neutral */}
-      <motion.div
-        animate={
-          shouldReduceMotion
-            ? false
-            : { scale: [1, 1.08, 1], opacity: [0.35, 0.55, 0.35] }
-        }
-        transition={{ repeat: Infinity, duration: 8.5, ease: 'easeInOut' }}
-        className="absolute top-1/2 left-0 w-[280px] sm:w-[450px] h-[280px] sm:h-[450px] bg-[#E5E2DB]/50 dark:bg-[#2D2C28]/40 opacity-30 sm:opacity-50 rounded-full blur-[80px] sm:blur-[130px] -translate-x-1/4 pointer-events-none transition-colors duration-300"
-      />
-
-      {/* --- MODERN DECORATIONS --- */}
-      <FloatingDiamond
-        className="top-16 right-[7%] sm:right-[10%]"
-        size="md"
-        delay={0.6}
-      />
-
-      <FloatingRing
-        className="bottom-16 left-[5%] sm:left-[8%]"
-        size="md"
-        delay={1.1}
-      />
-
-      <SparkleStar
-        className="top-1/3 left-[4%] sm:left-[8%]"
-        size="sm"
-        delay={1.8}
-      />
-      <SparkleStar
-        className="bottom-1/3 right-[6%] sm:right-[9%]"
-        size="md"
-        delay={0.9}
-      />
-
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
-        <SectionHeading
-          icon={SiGithub}
-          badge="Open Source & Activity"
-          title="GitHub Activity"
-          subtitle="My open-source track record, consistency, and repository milestones"
-        />
-
-        {/* Stats Grid with Sequential Stagger & Scroll Elimination */}
-        <ScrollEliminate preset="card" className="w-full">
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.05 }}
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-8 sm:mb-10"
-          >
-            {statItems.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <motion.div
-                  key={item.key}
-                  variants={statItemVariants}
-                  className={`w-full h-full ${index === 4 ? 'col-span-2 sm:col-span-1' : ''}`}
-                >
-                  <TiltCard
-                    maxTilt={5}
-                    lift={-4}
-                    scale={1.015}
-                    className="p-3.5 sm:p-5 bg-[#FAF9F6] dark:bg-[#1F1E1B] rounded-2xl border border-[#E5E2DB] dark:border-[#2D2C28] text-center hover:border-[#8A857C]/40 dark:hover:border-[#B0ABA1]/40 shadow-sm shadow-black/5 transition-all duration-200 cursor-default h-full"
-                  >
-                    <div className="inline-flex p-2.5 sm:p-3 bg-[#EEECE6] dark:bg-[#292825] border border-[#E5E2DB] dark:border-[#383632] rounded-xl mb-2 sm:mb-3 text-[#2C2C2A] dark:text-[#EEECE6] shadow-xs">
-                      <Icon size={18} />
-                    </div>
-
-                    <p className="text-xl sm:text-2xl md:text-3xl font-bold text-[#1A1A18] dark:text-[#FAF9F6] tracking-tight">
-                      {loading ? (
-                        <span className="inline-block w-10 h-7 bg-[#EEECE6] dark:bg-[#292825] rounded animate-pulse" />
-                      ) : (
-                        (stats?.[item.key] ?? '—')
-                      )}
-                    </p>
-
-                    <p className="text-xs font-semibold text-[#1A1A18] dark:text-[#FAF9F6] mt-1 leading-tight">
-                      {item.label}
-                    </p>
-                    <p className="text-[10px] sm:text-[11px] text-[#9B9890] dark:text-[#78756E] font-light mt-0.5">
-                      {item.sublabel}
-                    </p>
-                  </TiltCard>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        </ScrollEliminate>
-
-        {/* Contribution Calendar Container with Scroll Elimination */}
-        <ScrollEliminate preset="card" className="w-full">
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: 'easeOut' }}
-            viewport={{ once: true, amount: 0.05 }}
-            className="p-4 sm:p-8 bg-[#FAF9F6] dark:bg-[#1F1E1B] rounded-2xl sm:rounded-3xl border border-[#E5E2DB] dark:border-[#2D2C28] shadow-md shadow-black/5"
-          >
-            {/* Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-[#E5E2DB] dark:border-[#2D2C28]">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#EEECE6] dark:bg-[#292825] border border-[#E5E2DB] dark:border-[#383632] flex items-center justify-center text-[#2C2C2A] dark:text-[#EEECE6] flex-shrink-0">
-                  <SiGithub size={18} />
-                </div>
-                <div>
-                  <h3 className="text-sm sm:text-base font-bold text-[#1A1A18] dark:text-[#FAF9F6]">
-                    @{GITHUB_USERNAME}
-                  </h3>
-                  <p className="text-[11px] sm:text-xs text-[#9B9890] dark:text-[#78756E] font-light">Contributions on GitHub</p>
-                </div>
-              </div>
-              <motion.a
-                href={`https://github.com/${GITHUB_USERNAME}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#EEECE6] hover:bg-[#E5E2DB] text-[#2C2C2A] hover:text-[#1A1A18] dark:bg-[#292825] dark:hover:bg-[#383632] dark:border-[#383632] dark:text-[#EEECE6] dark:hover:text-[#FAF9F6] border border-[#E5E2DB] text-xs sm:text-sm font-medium transition-all duration-200"
+        {/* 5-Column Metrics Matrix */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-8">
+          {statItems.map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.key}
+                {...staggerItem(shouldReduceMotion, index, 0.1)}
+                className={`p-4 sm:p-5 bg-[#f6f5ee]/70 border border-black/15 rounded-[4px] hover:-translate-y-0.5 transition-transform duration-300 ease-out ${
+                  index === 4 ? 'col-span-2 sm:col-span-1' : ''
+                }`}
               >
-                <span>View Profile</span>
-                <span>→</span>
-              </motion.a>
-            </div>
+                <div className="flex items-center justify-between mb-2">
+                  <Icon size={15} className="text-[#2f5bb8]" />
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-black/40">
+                    #0{index + 1}
+                  </span>
+                </div>
 
-            {/* Calendar - lg:flex lg:justify-center fixes mobile left-clipping overflow */}
-            <div className="overflow-x-auto pb-3 -mx-2 px-2 lg:flex lg:justify-center">
-              <div className="min-w-[680px] text-[#1A1A18] dark:text-[#FAF9F6]">
-                <GitHubCalendar
-                  username={GITHUB_USERNAME}
-                  colorScheme={theme === 'dark' ? 'dark' : 'light'}
-                  theme={calendarTheme}
-                  blockSize={13}
-                  blockMargin={4}
-                  fontSize={13}
-                />
-              </div>
+                <div className="text-2xl sm:text-3xl font-serif font-normal text-black mb-1">
+                  {loading ? (
+                    <span className="inline-block w-8 h-6 bg-[#f6f5ee] animate-pulse rounded-[2px]" />
+                  ) : (
+                    (stats?.[item.key] ?? '—')
+                  )}
+                </div>
+
+                <div className="font-sans text-xs font-medium text-black leading-tight">
+                  {item.label}
+                </div>
+
+                <div className="font-mono text-[10px] text-black/50 mt-0.5">
+                  {item.sublabel}
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Contribution Calendar Container */}
+        <motion.div
+          {...revealBlock(shouldReduceMotion, { y: 28, delay: 0.15, duration: 0.8 })}
+          className="p-6 sm:p-8 bg-[#f6f5ee]/60 border border-black/15 rounded-[4px]"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-black/15">
+            <div className="flex items-center gap-2.5">
+              <SiGithub size={17} className="text-black" />
+              <span className="font-mono text-xs uppercase tracking-wider text-black">
+                Annual Contribution Graph
+              </span>
             </div>
-            <p className="text-[11px] text-[#9B9890] dark:text-[#78756E] text-center mt-2.5 block lg:hidden font-light">
-              ← Scroll horizontally to explore full year activity →
-            </p>
-          </motion.div>
-        </ScrollEliminate>
+            <span className="font-mono text-[11px] text-black/50">
+              Public commit activity over the past year
+            </span>
+          </div>
+
+          {/* Calendar Display */}
+          <div className="w-full overflow-x-auto pb-2 flex justify-center">
+            <div className="min-w-[680px]">
+              <GitHubCalendar
+                username={GITHUB_USERNAME}
+                theme={calendarTheme}
+                colorScheme="light"
+                blockSize={12}
+                blockMargin={3}
+                fontSize={12}
+              />
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

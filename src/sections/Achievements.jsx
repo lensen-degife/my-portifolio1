@@ -1,41 +1,48 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { Trophy, GitBranch, Award, ExternalLink } from 'lucide-react';
-import SectionHeading from '../components/SectionHeading';
-import { FloatingDiamond, FloatingRing, SparkleStar, GridLines } from '../components/Decorations';
-import ScrollEliminate, { ScrollLayer } from '../components/ScrollEliminate';
-import TiltCard from '../components/TiltCard';
+import { Trophy, GitBranch, Award, ArrowUpRight } from 'lucide-react';
 import udacityCert from '../assets/udacity.certificate.pdf';
 import simplilearnCert from '../assets/simplilearnCertificate.pdf';
+import { revealBlock, staggerItem } from '../utils/motion';
 
 const achievements = [
   {
+    refId: '01',
     icon: Trophy,
-    title: '100+ LeetCode Problems Solved',
+    title: '100+ Algorithmic Challenges Solved',
+    subtitle: 'LeetCode Problem Solving',
     description:
-      'Consistently solving algorithms and data structures challenges on LeetCode, advancing algorithmic thinking and computational problem-solving.',
+      'Continuous practice across data structures, algorithms, dynamic programming, and graph problems on LeetCode to build strong analytical and problem-solving skills.',
   },
   {
+    refId: '02',
     icon: GitBranch,
-    title: 'Open Source Contributor',
+    title: 'Open Source Code Contributions',
+    subtitle: 'GitHub Collaboration',
     description:
-      'Active contributions across open-source repositories and collaborative GitHub projects, demonstrating modular code practices and version control.',
+      'Active contributions and collaboration on public developer codebases, practicing clean code, pull requests, and Git version control.',
   },
 ];
 
 const certificates = [
   {
-    title: 'Udacity Certificate',
+    refId: 'CERT // 01',
+    title: 'Udacity Nanodegree / Certification',
     issuer: 'Udacity',
+    year: '2024',
     file: udacityCert,
   },
   {
-    title: 'Simplilearn Certificate',
+    refId: 'CERT // 02',
+    title: 'Simplilearn Professional Certificate',
     issuer: 'Simplilearn',
+    year: '2024',
     file: simplilearnCert,
   },
   {
-    title: 'SQL & Database Design',
-    issuer: 'Online Certification',
+    refId: 'CERT // 03',
+    title: 'SQL & Relational Database Design',
+    issuer: 'Online Professional Academy',
+    year: '2024',
     file: simplilearnCert,
   },
 ];
@@ -43,179 +50,104 @@ const certificates = [
 export default function Achievements() {
   const shouldReduceMotion = useReducedMotion();
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.65, ease: 'easeOut' },
-    },
-  };
-
   return (
     <section
       id="achievements"
-      className="relative w-full py-24 md:py-32 bg-transparent overflow-hidden text-[#5C5A55] dark:text-[#A8A49C] transition-colors duration-300"
+      className="py-20 sm:py-28 font-sans bg-[#f8f8f3] text-ink border-t border-black/15 transition-colors duration-200"
     >
-      {/* Technical Background Grid Lines */}
-      <GridLines />
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <motion.div
+          {...revealBlock(shouldReduceMotion)}
+          className="mb-12 sm:mb-16 pb-6 border-b border-black/15"
+        >
+          <p className="font-mono text-xs uppercase tracking-widest text-[#2f5bb8] mb-2.5">
+            06 // Honors & Certifications
+          </p>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-black tracking-tight">
+            Honors & Certifications
+          </h2>
+          <p className="mt-4 text-black/60 text-base sm:text-lg max-w-2xl font-normal leading-relaxed">
+            Problem-solving milestones and verified online certificates in software engineering.
+          </p>
+        </motion.div>
 
-      {/* Background glow - soft warm neutral */}
-      <motion.div
-        animate={
-          shouldReduceMotion
-            ? false
-            : { scale: [1, 1.08, 1], opacity: [0.35, 0.55, 0.35] }
-        }
-        transition={{ repeat: Infinity, duration: 8, ease: 'easeInOut' }}
-        className="absolute top-1/3 right-0 w-[280px] sm:w-[450px] h-[280px] sm:h-[450px] bg-[#E5E2DB]/50 dark:bg-[#2D2C28]/40 opacity-30 sm:opacity-50 rounded-full blur-[80px] sm:blur-[120px] translate-x-1/4 pointer-events-none transition-colors duration-300"
-      />
-
-      {/* --- MODERN DECORATIONS --- */}
-      <FloatingDiamond
-        className="top-20 right-[6%] sm:right-[10%]"
-        size="md"
-        delay={0.7}
-      />
-
-      <FloatingRing
-        className="bottom-20 left-[5%] sm:left-[8%]"
-        size="md"
-        delay={1.3}
-      />
-
-      <SparkleStar
-        className="top-[40%] left-[6%] sm:left-[9%]"
-        size="sm"
-        delay={0.5}
-      />
-      <SparkleStar
-        className="bottom-[30%] right-[8%] sm:right-[12%]"
-        size="md"
-        delay={1.1}
-      />
-
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
-        <SectionHeading
-          icon={Trophy}
-          badge="Honors & Credentials"
-          title="Achievements & Certifications"
-          subtitle="Key milestones and recognitions earned through continuous technical pursuit"
-        />
-
-        {/* Achievements Grid with Alternating Slide & Scroll Elimination + 3D Tilt */}
-        <div className="grid md:grid-cols-2 gap-4 sm:gap-6 mb-10 sm:mb-14 overflow-hidden">
-          {achievements.map((item, index) => {
-            const isLeft = index % 2 === 0;
+        {/* Milestones */}
+        <div className="grid md:grid-cols-2 gap-6 mb-12">
+          {achievements.map((item, idx) => {
+            const Icon = item.icon;
             return (
-              <ScrollEliminate key={item.title} preset="card" className="w-full">
-                <motion.div
-                  initial={
-                    shouldReduceMotion
-                      ? false
-                      : { opacity: 0, x: isLeft ? -30 : 30 }
-                  }
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.05 }}
-                  transition={{ duration: 0.7, ease: 'easeOut', delay: index * 0.12 }}
-                  className="w-full h-full"
-                >
-                  <TiltCard
-                    maxTilt={5}
-                    lift={-5}
-                    scale={1.015}
-                    className="flex gap-3.5 sm:gap-5 p-4 sm:p-6 bg-[#FAF9F6] dark:bg-[#1F1E1B] rounded-2xl border border-[#E5E2DB] dark:border-[#2D2C28] hover:border-[#8A857C]/40 dark:hover:border-[#B0ABA1]/40 shadow-sm shadow-black/5 transition-all duration-300 cursor-default h-full"
-                  >
-                    <ScrollLayer rate="image">
-                      <div className="p-2.5 sm:p-3.5 bg-[#EEECE6] dark:bg-[#292825] border border-[#E5E2DB] dark:border-[#383632] rounded-xl h-fit flex-shrink-0 text-[#2C2C2A] dark:text-[#EEECE6] shadow-xs">
-                        <item.icon size={22} />
-                      </div>
-                    </ScrollLayer>
-                    <ScrollLayer rate="text">
-                      <div>
-                        <h3 className="text-lg sm:text-xl font-bold text-[#1A1A18] dark:text-[#FAF9F6] mb-1.5 sm:mb-2">
-                          {item.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-[#5C5A55] dark:text-[#A8A49C] leading-relaxed font-light">
-                          {item.description}
-                        </p>
-                      </div>
-                    </ScrollLayer>
-                  </TiltCard>
-                </motion.div>
-              </ScrollEliminate>
+              <motion.div
+                key={item.title}
+                {...staggerItem(shouldReduceMotion, idx, 0.14)}
+                className="p-6 sm:p-8 bg-[#f6f5ee]/70 border border-black/15 rounded-[4px] hover:-translate-y-0.5 transition-transform duration-300 ease-out"
+              >
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-black/15">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#2f5bb8]">
+                    {item.refId}
+                  </span>
+                  <Icon size={16} className="text-black/50" />
+                </div>
+
+                <h3 className="font-serif text-xl sm:text-2xl font-normal text-black mb-1">
+                  {item.title}
+                </h3>
+                <p className="font-mono text-xs text-[#2f5bb8] mb-3">
+                  {item.subtitle}
+                </p>
+                <p className="font-sans text-sm sm:text-base text-black/70 leading-relaxed">
+                  {item.description}
+                </p>
+              </motion.div>
             );
           })}
         </div>
 
-        {/* Certificates Section with Scroll Elimination & 3D Tilt */}
-        <ScrollEliminate preset="card" className="w-full">
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: 'easeOut' }}
-            viewport={{ once: true, amount: 0.05 }}
-          >
-            <h3 className="text-lg sm:text-xl font-bold text-[#1A1A18] dark:text-[#FAF9F6] mb-4 sm:mb-6 flex items-center gap-2">
-              <Award size={20} className="text-[#8A857C] dark:text-[#B0ABA1]" />
-              <span>Verified Certifications</span>
+        {/* Verified Certificates Index */}
+        <div className="pt-8 border-t border-black/15">
+          <div className="flex items-center gap-2 mb-6">
+            <Award size={16} className="text-[#2f5bb8]" />
+            <h3 className="font-mono text-xs uppercase tracking-widest text-black/60">
+              Certificates & Course Completions
             </h3>
+          </div>
 
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.05 }}
-              className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5"
-            >
-              {certificates.map((cert) => (
-                <motion.div key={cert.title} variants={itemVariants} className="w-full">
-                  <TiltCard
-                    maxTilt={5}
-                    lift={-4}
-                    scale={1.015}
-                    className="group p-4 sm:p-5 bg-[#FAF9F6] dark:bg-[#1F1E1B] rounded-2xl border border-[#E5E2DB] dark:border-[#2D2C28] hover:border-[#8A857C]/40 dark:hover:border-[#B0ABA1]/40 shadow-sm shadow-black/5 transition-all duration-200 h-full"
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {certificates.map((cert, idx) => (
+              <motion.div
+                key={cert.title}
+                {...staggerItem(shouldReduceMotion, idx, 0.12)}
+                className="p-5 sm:p-6 bg-[#f6f5ee]/50 border border-black/15 rounded-[4px] flex flex-col justify-between hover:-translate-y-0.5 transition-transform duration-300 ease-out"
+              >
+                <div>
+                  <div className="flex items-center justify-between font-mono text-[11px] text-black/50 mb-2">
+                    <span className="text-[#2f5bb8]">{cert.refId}</span>
+                    <span>{cert.year}</span>
+                  </div>
+
+                  <h4 className="font-serif text-lg font-normal text-black mb-1">
+                    {cert.title}
+                  </h4>
+                  <p className="font-sans text-xs text-black/50 mb-4">
+                    Issued by {cert.issuer}
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t border-black/15">
+                  <a
+                    href={cert.file}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#2f5bb8] hover:underline"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <h4 className="font-semibold text-[#1A1A18] dark:text-[#FAF9F6] text-sm sm:text-base group-hover:text-[#8A857C] dark:group-hover:text-[#B0ABA1] transition-colors">
-                          {cert.title}
-                        </h4>
-                        <p className="text-[11px] sm:text-xs text-[#9B9890] dark:text-[#78756E] mt-1">
-                          Issued by {cert.issuer}
-                        </p>
-                      </div>
-                      {cert.file && (
-                        <motion.a
-                          href={cert.file}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          whileHover={{ scale: 1.1 }}
-                          whileTap={{ scale: 0.95 }}
-                          className="text-[#2C2C2A] hover:text-[#1A1A18] dark:text-[#EEECE6] dark:hover:text-[#FAF9F6] bg-[#EEECE6] hover:bg-[#E5E2DB] dark:bg-[#292825] dark:hover:bg-[#383632] p-2 rounded-lg border border-[#E5E2DB] dark:border-[#383632] transition-all duration-200 shadow-xs flex-shrink-0"
-                          title="View certificate"
-                        >
-                          <ExternalLink size={14} />
-                        </motion.a>
-                      )}
-                    </div>
-                  </TiltCard>
-                </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
-        </ScrollEliminate>
+                    <span>View Certificate [PDF]</span>
+                    <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,18 +1,86 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { GraduationCap, Calendar, Sparkles } from 'lucide-react';
-import SectionHeading from '../components/SectionHeading';
-import { FloatingDiamond, FloatingRing, SparkleStar, GridLines } from '../components/Decorations';
-import ScrollEliminate, { ScrollLayer } from '../components/ScrollEliminate';
-import TiltCard from '../components/TiltCard';
+import { Briefcase, Calendar, Code2, GraduationCap, Terminal } from 'lucide-react';
+import { revealBlock, staggerItem } from '../utils/motion';
 
-const timelineItems = [
+const entryGroups = [
   {
-    title: 'B.Sc. in Computer Science',
-    organization: 'Addis Ababa University',
-    period: '2024 — Present (3rd Year)',
+    heading: 'Work Experience & Training',
+    items: [
+      {
+        refCode: '01 // INTERNSHIP',
+        icon: Briefcase,
+        title: 'Full Stack Developer Intern',
+        organization: 'Vision Vertex Solutions',
+        badge: '3 months – Present',
+        description:
+          'Working as a full-stack developer on web application features across the frontend, backend, and API layers while applying Node.js, REST API, and deployment skills in a professional team environment.',
+        tags: ['Node.js', 'REST APIs', 'Full-Stack', 'Deployment'],
+      },
+      {
+        refCode: '02 // BOOTCAMP',
+        icon: Terminal,
+        title: 'Backend Participant',
+        organization: 'ISHUB Summer Camp (Summer IS Bootcamp)',
+        badge: 'Bootcamp',
+        description:
+          'Learned Node.js and developed a fully functional REST API during the backend track of the Summer IS / ISHUB Summer Camp.',
+        tags: ['Node.js', 'REST API', 'Backend Engineering', 'Git'],
+      },
+    ],
+  },
+  {
+    heading: 'Hackathons',
+    items: [
+      {
+        refCode: '03 // HACKATHON',
+        icon: Code2,
+        title: 'Vision Vertex × ISHUB Hackathon',
+        organization: 'Vision Vertex × ISHUB',
+        badge: 'Hackathon',
+        description:
+          'Handled deployment and API integration for the team’s solution under hackathon sprint constraints.',
+        tags: ['Deployment', 'API Integration', 'Team Collaboration'],
+      },
+      {
+        refCode: '04 // HACKATHON',
+        icon: Code2,
+        title: 'IDEEZA Hackathon',
+        organization: 'IDEEZA',
+        badge: 'Hackathon',
+        description:
+          'Worked on hardware generation for a concept that detects veins in children in hospital settings.',
+        tags: ['Hardware Generation', 'Healthcare Concept', 'Prototyping'],
+      },
+      {
+        refCode: '05 // HACKATHON',
+        icon: Code2,
+        title: 'Dev3Pack Solana Hackathon',
+        organization: 'Dev3Pack · Solana Ecosystem',
+        badge: 'Hackathon',
+        description:
+          'Built and shipped decentralized application workflows on Solana, exploring smart-contract integration, wallet onboarding, and rapid full-stack prototyping.',
+        tags: ['Solana', 'Web3', 'Next.js', 'Rapid Prototyping'],
+      },
+    ],
+  },
+];
+
+const educationItems = [
+  {
+    refCode: '06 // EDUCATION',
+    degree: 'B.Sc. in Computer Science',
+    institution: 'Addis Ababa University',
+    location: 'Addis Ababa, Ethiopia',
+    period: '2024 – 2028',
     description:
-      'Pursuing an in-depth computer science curriculum covering data structures, algorithms, operating systems, database management, software engineering, and web systems development.',
-    icon: GraduationCap,
+      'Currently pursuing a Bachelor of Science in Computer Science (3rd Year), focusing on data structures, algorithms, operating systems, database management, software engineering, and web technologies.',
+    modules: [
+      'Data Structures & Algorithms',
+      'Database Management Systems (RDBMS)',
+      'Operating Systems & Networking',
+      'Software Architecture & Clean Code',
+      'Object-Oriented Design & Java',
+    ],
   },
 ];
 
@@ -22,109 +90,133 @@ export default function Timeline() {
   return (
     <section
       id="timeline"
-      className="relative w-full py-24 md:py-32 bg-transparent overflow-hidden text-[#5C5A55] dark:text-[#A8A49C] transition-colors duration-300"
+      className="py-20 sm:py-28 font-sans bg-[#f8f8f3] text-ink border-t border-black/15 transition-colors duration-200"
     >
-      {/* Technical Background Grid Lines */}
-      <GridLines />
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <motion.div
+          {...revealBlock(shouldReduceMotion)}
+          className="mb-12 sm:mb-16 pb-6 border-b border-black/15"
+        >
+          <p className="font-mono text-xs uppercase tracking-widest text-[#2f5bb8] mb-2.5">
+            04 // Experience & Education
+          </p>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-black tracking-tight">
+            Experience & Education
+          </h2>
+          <p className="mt-4 text-black/60 text-base sm:text-lg max-w-2xl font-normal leading-relaxed">
+            Industry internship, backend bootcamp training, hackathon builds, and computer science studies at Addis Ababa University.
+          </p>
+        </motion.div>
 
-      {/* Background glow - soft warm neutral */}
-      <motion.div
-        animate={
-          shouldReduceMotion
-            ? false
-            : { scale: [1, 1.08, 1], opacity: [0.35, 0.55, 0.35] }
-        }
-        transition={{ repeat: Infinity, duration: 8.5, ease: 'easeInOut' }}
-        className="absolute top-1/2 left-0 w-[280px] sm:w-[450px] h-[280px] sm:h-[450px] bg-[#E5E2DB]/50 dark:bg-[#2D2C28]/40 opacity-30 sm:opacity-50 rounded-full blur-[80px] sm:blur-[120px] -translate-x-1/4 pointer-events-none transition-colors duration-300"
-      />
-
-      {/* --- MODERN DECORATIONS --- */}
-      <FloatingDiamond
-        className="top-20 left-[6%] sm:left-[9%]"
-        size="md"
-        delay={0.4}
-      />
-
-      <FloatingRing
-        className="bottom-16 right-[6%] sm:right-[9%]"
-        size="md"
-        delay={1.2}
-      />
-
-      <SparkleStar
-        className="top-1/2 right-[5%] sm:right-[8%]"
-        size="md"
-        delay={0.8}
-      />
-      <SparkleStar
-        className="bottom-24 left-[7%] sm:left-[10%]"
-        size="sm"
-        delay={1.5}
-      />
-
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
-        <SectionHeading
-          icon={GraduationCap}
-          badge="Academic Journey"
-          title="Education & Journey"
-          subtitle="Academic milestones shaping my engineering fundamentals"
-        />
-
-        <div className="relative">
-          {timelineItems.map((item, index) => (
-            <ScrollEliminate key={index} preset="card" className="w-full">
-              <motion.div
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: index * 0.12, ease: 'easeOut' }}
-                viewport={{ once: true, amount: 0.05 }}
-                className="relative pl-9 sm:pl-12 pb-8 sm:pb-10 last:pb-0"
-              >
-                {/* Timeline dot */}
-                <motion.div
-                  initial={shouldReduceMotion ? false : { scale: 0, opacity: 0 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true, amount: 0.05 }}
-                  transition={{ duration: 0.45, delay: 0.15, ease: 'easeOut' }}
-                  className="absolute left-0 top-1 w-8 h-8 sm:w-9 sm:h-9 bg-[#2C2C2A] dark:bg-[#EEECE6] rounded-full flex items-center justify-center border-2 border-[#8A857C] dark:border-[#B0ABA1] shadow-sm"
-                >
-                  <item.icon
-                    size={15}
-                    className="text-white dark:text-[#1A1A18]"
-                  />
-                </motion.div>
-
-                {/* Content card with 3D Tilt */}
-                <TiltCard
-                  maxTilt={4}
-                  lift={-4}
-                  scale={1.01}
-                  className="bg-[#FAF9F6] dark:bg-[#1F1E1B] rounded-2xl border border-[#E5E2DB] dark:border-[#2D2C28] p-4 sm:p-8 hover:border-[#8A857C]/40 dark:hover:border-[#B0ABA1]/40 shadow-sm shadow-black/5 transition-all duration-300"
-                >
-                  <ScrollLayer rate="text">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <h3 className="text-lg sm:text-xl font-bold text-[#1A1A18] dark:text-[#FAF9F6]">
-                        {item.title}
-                      </h3>
-                      <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-[#EEECE6] dark:bg-[#292825] border border-[#E5E2DB] dark:border-[#383632] text-[11px] sm:text-xs font-medium text-[#5C5A55] dark:text-[#A8A49C]">
-                        <Calendar size={12} />
-                        {item.period}
+        {/* Work Experience, Training & Hackathons */}
+        {entryGroups.map((group) => (
+          <div key={group.heading} className="mb-10">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-black/50 mb-4">
+              {group.heading}
+            </h3>
+            <div className="grid md:grid-cols-2 gap-6">
+              {group.items.map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <motion.div
+                    key={`${item.organization}-${item.title}`}
+                    {...staggerItem(shouldReduceMotion, idx, 0.14)}
+                    className="p-6 sm:p-8 bg-[#f6f5ee]/70 border border-black/15 rounded-[4px] flex flex-col justify-between hover:-translate-y-0.5 transition-transform duration-300 ease-out"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between pb-3 mb-4 border-b border-black/15 gap-2">
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-[#2f5bb8]">
+                          {item.refCode}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-black px-2 py-0.5 bg-[#f8f8f3] border border-black/15 rounded-[4px]">
+                          <Icon size={11} className="text-[#2f5bb8]" />
+                          <span>{item.badge}</span>
+                        </span>
                       </div>
+
+                      <h4 className="font-serif text-xl sm:text-2xl font-normal text-black">
+                        {item.title}
+                      </h4>
+                      <p className="font-sans text-sm text-[#2f5bb8] font-medium mt-0.5 mb-4">
+                        {item.organization}
+                      </p>
+                      <p className="text-sm sm:text-base leading-relaxed text-black/70 font-sans mb-6">
+                        {item.description}
+                      </p>
                     </div>
 
-                    <p className="text-[#8A857C] dark:text-[#B0ABA1] font-medium text-sm sm:text-base mb-2.5 sm:mb-3 flex items-center gap-2">
-                      <Sparkles size={15} className="text-[#8A857C] dark:text-[#B0ABA1] flex-shrink-0 animate-pulse" />
-                      <span>{item.organization}</span>
-                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2.5 py-1 font-mono text-xs bg-[#f8f8f3] text-black border border-black/15 rounded-[4px]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
 
-                    <p className="text-[#5C5A55] dark:text-[#A8A49C] text-xs sm:text-base leading-relaxed font-light">
-                      {item.description}
+        {/* Education */}
+        <div>
+          <h3 className="font-mono text-xs uppercase tracking-widest text-black/50 mb-4">
+            Education
+          </h3>
+          <div className="space-y-8">
+            {educationItems.map((item) => (
+              <motion.div
+                key={item.degree}
+                {...revealBlock(shouldReduceMotion, { y: 28, duration: 0.8 })}
+                className="p-6 sm:p-9 bg-[#f6f5ee]/70 border border-black/15 rounded-[4px]"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between pb-4 mb-6 border-b border-black/15 gap-2">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#2f5bb8] mb-1">
+                      <GraduationCap size={12} />
+                      <span>{item.refCode}</span>
+                    </span>
+                    <h4 className="font-serif text-2xl sm:text-3xl font-normal text-black">
+                      {item.degree}
+                    </h4>
+                    <p className="font-sans text-sm text-black/60 mt-0.5">
+                      {item.institution} · <span className="italic">{item.location}</span>
                     </p>
-                  </ScrollLayer>
-                </TiltCard>
+                  </div>
+
+                  <div className="inline-flex items-center gap-1.5 font-mono text-xs text-black px-2.5 py-1 bg-[#f8f8f3] border border-black/15 rounded-[4px]">
+                    <Calendar size={12} className="text-[#2f5bb8]" />
+                    <span>{item.period}</span>
+                  </div>
+                </div>
+
+                <p className="text-base sm:text-lg leading-relaxed text-black/70 font-sans font-normal mb-8">
+                  {item.description}
+                </p>
+
+                <div>
+                  <h5 className="font-mono text-xs uppercase tracking-widest text-black/50 mb-3">
+                    Relevant Coursework
+                  </h5>
+                  <div className="flex flex-wrap gap-2">
+                    {item.modules.map((mod) => (
+                      <span
+                        key={mod}
+                        className="px-2.5 py-1 font-mono text-xs bg-[#f8f8f3] text-black border border-black/15 rounded-[4px]"
+                      >
+                        {mod}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </motion.div>
-            </ScrollEliminate>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

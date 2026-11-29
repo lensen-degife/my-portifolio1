@@ -1,4 +1,3 @@
-import { ThemeProvider } from './context/ThemeContext';
 import { useDynamicFavicon } from './hooks/useDynamicFavicon';
 import SmoothScroll from './components/SmoothScroll';
 import Navbar from './components/Navbar';
@@ -13,34 +12,34 @@ import GitHub from './sections/GitHub';
 import Timeline from './sections/Timeline';
 import Achievements from './sections/Achievements';
 import Contact from './sections/Contact';
-import MatrixRain from './components/MatrixRain';
 
-function App() {
+function AppContent() {
   useDynamicFavicon();
 
   return (
-    <ThemeProvider>
-      <SmoothScroll>
-        <div className="relative min-h-screen bg-[#F7F6F3] dark:bg-[#161614] text-[#5C5A55] dark:text-[#A8A49C] selection:bg-[#E5E2DB] selection:text-[#1A1A18] dark:selection:bg-[#383632] dark:selection:text-[#FAF9F6] font-sans transition-colors duration-300">
-          <MatrixRain />
-          <ScrollProgress />
-          <Navbar />
-          <main className="relative">
-            <Hero />
-            <About />
-            <Skills />
-            <Projects />
-            <GitHub />
-            <Timeline />
-            <Achievements />
-            <Contact />
-          </main>
-          <Footer />
-          <BackToTop />
-        </div>
-      </SmoothScroll>
-    </ThemeProvider>
+    <div className="relative min-h-screen bg-[#f8f8f3] text-black selection:bg-[#2f5bb8] selection:text-white font-sans">
+      <ScrollProgress />
+      <Navbar />
+      <main className="relative w-full max-w-full">
+        <Hero />
+        <Projects />
+        <About />
+        <Skills />
+        <Timeline />
+        <GitHub />
+        <Achievements />
+        <Contact />
+      </main>
+      <Footer />
+      <BackToTop />
+    </div>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <SmoothScroll>
+      <AppContent />
+    </SmoothScroll>
+  );
+}

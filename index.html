@@ -1,31 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lensen Degife | Software Developer & CS Student</title>
+  <meta name="color-scheme" content="light" />
+  <title>Lensen Degife — Applied Systems & Software Research</title>
   <meta name="description"
-    content="Portfolio of Lensen Degife — Computer Science student at Addis Ababa University. Passionate about software development, clean code, and building elegant solutions." />
-  <meta property="og:title" content="Lensen Degife | Software Developer" />
+    content="Research dossier and engineering portfolio of Lensen Degife — Computer Science at Addis Ababa University. Systems engineering, distributed architectures, and full-stack software." />
+  <meta property="og:title" content="Lensen Degife — Applied Systems & Software Research" />
   <meta property="og:description"
-    content="Computer Science student at Addis Ababa University, passionate about software development and clean code." />
+    content="Research dossier and engineering portfolio of Lensen Degife — Computer Science student at Addis Ababa University." />
   <meta property="og:type" content="website" />
   <link id="favicon" rel="icon" type="image/svg+xml" href="/favicons/hero.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@100..900&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet" />
   <script>
     (function() {
       try {
-        const theme = localStorage.getItem('theme');
-        if (theme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
+        localStorage.removeItem('theme');
+        document.documentElement.classList.remove('dark');
       } catch (e) {}
     })();
   </script>

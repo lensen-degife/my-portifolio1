@@ -1,84 +1,70 @@
-import { useState, useEffect } from 'react';
-import {
-  Menu,
-  X,
-  Download,
-  User,
-  Code2,
-  Layers,
-  GitBranch,
-  GraduationCap,
-  Trophy,
-  MessageSquare,
-} from 'lucide-react';
+import { useState, useEffect, useRef, useCallback } from 'react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import ThemeToggle from './ThemeToggle';
 import resumePdf from '../assets/LensenDegifeCV1.pdf';
 import { setSectionFavicon } from '../utils/favicons';
 
 const navLinks = [
-  { name: 'About', href: '#about', icon: User },
-  { name: 'Skills', href: '#skills', icon: Code2 },
-  { name: 'Projects', href: '#projects', icon: Layers },
-  { name: 'GitHub', href: '#github', icon: GitBranch },
-  { name: 'Education', href: '#timeline', icon: GraduationCap },
-  { name: 'Achievements', href: '#achievements', icon: Trophy },
-  { name: 'Contact', href: '#contact', icon: MessageSquare },
+  { name: 'Projects', href: '#projects' },
+  { name: 'About', href: '#about' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Experience', href: '#timeline' },
+  { name: 'GitHub', href: '#github' },
+  { name: 'Honors', href: '#achievements' },
+  { name: 'Contact', href: '#contact' },
 ];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
   const [activeSection, setActiveSection] = useState(() =>
     typeof window !== 'undefined' ? window.location.hash.replace('#', '') || 'hero' : 'hero'
   );
   const shouldReduceMotion = useReducedMotion();
+  const lastScrollY = useRef(0);
+  const ignoreScrollUntilRef = useRef(0);
 
-  const [isMobileOrTouch, setIsMobileOrTouch] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return (
-      window.innerWidth < 768 ||
-      window.matchMedia('(pointer: coarse)').matches ||
-      'ontouchstart' in window ||
-      (navigator.maxTouchPoints && navigator.maxTouchPoints > 0)
-    );
-  });
-
-  useEffect(() => {
-    const check = () => {
-      setIsMobileOrTouch(
-        window.innerWidth < 768 ||
-        window.matchMedia('(pointer: coarse)').matches ||
-        'ontouchstart' in window ||
-        (navigator.maxTouchPoints && navigator.maxTouchPoints > 0)
-      );
-    };
-    check();
-    window.addEventListener('resize', check, { passive: true });
-    return () => window.removeEventListener('resize', check);
-  }, []);
-
+  // Auto-hide navbar on scroll down, show on scroll up (AfterQuery style)
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-      if (window.scrollY < 80) {
-        setActiveSection('hero');
+      const currentScrollY = window.scrollY;
+      setScrolled(currentScrollY > 20);
+
+      if (Date.now() < ignoreScrollUntilRef.current) {
+        lastScrollY.current = currentScrollY;
+        return;
       }
+
+      if (currentScrollY <= 40) {
+        setIsVisible(true);
+        setActiveSection('hero');
+      } else {
+        const delta = currentScrollY - lastScrollY.current;
+        // Scrolling DOWN -> smoothly hide navbar
+        if (delta > 4 && currentScrollY > 70) {
+          setIsVisible(false);
+          setIsOpen(false);
+        }
+        // Scrolling UP -> reveal navbar smoothly
+        else if (delta < -3) {
+          setIsVisible(true);
+        }
+      }
+
+      lastScrollY.current = currentScrollY;
     };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        setIsOpen(false);
-      }
+      if (window.innerWidth >= 1024) setIsOpen(false);
     };
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setIsOpen(false);
-      }
+      if (e.key === 'Escape') setIsOpen(false);
     };
     window.addEventListener('resize', handleResize);
     window.addEventListener('keydown', handleKeyDown);
@@ -108,101 +94,106 @@ export default function Navbar() {
     };
   }, []);
 
-  const handleLinkClick = (e, href) => {
-    e.preventDefault();
-    setIsOpen(false);
-    const targetId = href.replace('#', '');
+  const jumpToSection = useCallback((href, { updateHistory = true } = {}) => {
+    const targetId = href.replace('#', '') || 'hero';
     setActiveSection(targetId);
     setSectionFavicon(targetId);
+    setIsVisible(true);
+    ignoreScrollUntilRef.current = Date.now() + 150;
+
+    if (updateHistory && typeof window !== 'undefined' && window.location.hash !== href) {
+      window.history.pushState(null, '', href);
+    }
+
     const target = document.querySelector(href);
     if (target) {
-      const navOffset = 80; // Accounting for floating pill height and comfortable padding
+      const navOffset = targetId === 'hero' ? 0 : 70;
       if (typeof window !== 'undefined' && window.__lenis) {
-        window.__lenis.scrollTo(target, { offset: -navOffset, duration: 1.3 });
+        window.__lenis.scrollTo(target, { offset: -navOffset, immediate: true });
       } else {
         const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navOffset;
         window.scrollTo({
           top: Math.max(0, targetPosition),
-          behavior: 'smooth',
+          behavior: 'instant',
         });
       }
+      lastScrollY.current = window.scrollY;
     }
+  }, []);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const hash = window.location.hash || '#hero';
+      jumpToSection(hash, { updateHistory: false });
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [jumpToSection]);
+
+  const handleLinkClick = (e, href) => {
+    e.preventDefault();
+    setIsOpen(false);
+    jumpToSection(href);
   };
 
   return (
-    <motion.header
-      initial={shouldReduceMotion || isMobileOrTouch ? false : { y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.45, ease: 'easeOut' }}
-      className="fixed top-0 left-0 right-0 z-50 pointer-events-none"
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-[cubic-bezier(0.23,0.98,0.56,1)] ${
+        isVisible ? 'translate-y-0' : '-translate-y-full'
+      } ${
+        scrolled
+          ? 'bg-[#f8f8f3]/95 backdrop-blur-md border-b border-black/15 shadow-[0_2px_12px_rgba(0,0,0,0.03)]'
+          : 'bg-[#f8f8f3]/80 backdrop-blur-sm border-b border-black/10'
+      }`}
     >
-      <div className="w-full px-4 sm:px-6 lg:px-8 pt-3 sm:pt-4">
-        <div className="flex items-center justify-end md:justify-center">
-          {/* Desktop Floating Pill Navbar: Sized to components with glassmorphism */}
-          <div
-            className={`hidden md:inline-flex items-center gap-2 lg:gap-3 p-1.5 lg:p-2 rounded-full bg-[#FAF9F6]/90 dark:bg-[#1F1E1B]/90 backdrop-blur-2xl border border-[#E5E2DB] dark:border-[#2D2C28] pointer-events-auto transition-all duration-300 ${
-              scrolled
-                ? 'shadow-lg shadow-black/5 dark:shadow-black/20'
-                : 'shadow-md shadow-black/5 dark:shadow-black/15'
-            }`}
-          >
-            {/* Desktop Nav Links */}
-            <nav className="flex items-center gap-0.5 lg:gap-1">
-              {navLinks.map((link) => {
-                const isActive = activeSection === link.href.slice(1);
-                return (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    onClick={(e) => handleLinkClick(e, link.href)}
-                    className={`relative px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-colors duration-200 ${
-                      isActive
-                        ? 'text-[#1A1A18] dark:text-[#FAF9F6] font-semibold'
-                        : 'text-[#9B9890] dark:text-[#78756E] hover:text-[#1A1A18] dark:hover:text-[#FAF9F6]'
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="h-16 flex items-center justify-between">
+          {/* Desktop Navigation Links (AfterQuery underline sweep) */}
+          <nav className="hidden lg:flex items-center gap-7 font-sans text-sm font-medium">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href.slice(1);
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => handleLinkClick(e, link.href)}
+                  className={`group relative inline-block py-1 transition-colors duration-150 ${
+                    isActive
+                      ? 'text-black font-semibold'
+                      : 'text-black/70 hover:text-black'
+                  }`}
+                >
+                  <span>{link.name}</span>
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -bottom-0.5 left-0 h-px w-full origin-left bg-black/90 transition-transform duration-300 ease-[cubic-bezier(0.23,0.98,0.56,1)] ${
+                      isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="activeNavPill"
-                        className="absolute inset-0 rounded-full bg-[#EEECE6] dark:bg-[#292825] border border-[#E5E2DB] dark:border-[#383632] shadow-xs"
-                        transition={
-                          shouldReduceMotion
-                            ? { duration: 0 }
-                            : { duration: 0.25, ease: 'easeOut' }
-                        }
-                      />
-                    )}
-                    <span className="relative z-10">{link.name}</span>
-                  </a>
-                );
-              })}
-            </nav>
+                  />
+                </a>
+              );
+            })}
+          </nav>
 
-            {/* Resume Button + Theme Toggle inside floating pill */}
-            <div className="flex items-center gap-2 pl-1.5 border-l border-[#E5E2DB] dark:border-[#2D2C28]">
-              <motion.a
-                href={resumePdf}
-                download
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#2C2C2A] hover:bg-[#3F3F3C] text-white dark:bg-[#EEECE6] dark:hover:bg-white dark:text-[#1A1A18] text-xs lg:text-sm font-semibold border border-[#2C2C2A] dark:border-[#EEECE6] shadow-sm transition-all duration-200"
-              >
-                <Download size={14} className="text-white dark:text-[#1A1A18]" />
-                <span>Resume</span>
-              </motion.a>
-              <ThemeToggle />
-            </div>
-          </div>
-
-          {/* Mobile Right Action: Hamburger + Theme Toggle (Floating, no navbar background) */}
-          <div className="flex md:hidden items-center gap-2 pointer-events-auto">
-            <ThemeToggle />
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-1.5 text-[#1A1A18] dark:text-[#FAF9F6] hover:text-[#8A857C] dark:hover:text-[#B0ABA1] transition-colors rounded-full focus:outline-none"
-              aria-label="Toggle menu"
+          {/* Action: Download CV Button (AfterQuery pill press) */}
+          <div className="flex items-center gap-3 ml-auto">
+            <a
+              href={resumePdf}
+              download
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-black/90 hover:bg-black text-white font-sans text-xs font-medium tracking-wide transition-[scale,background-color,color,opacity] duration-150 ease-out active:scale-[0.96] shadow-xs cursor-pointer"
             >
-              {isOpen ? <X size={22} /> : <Menu size={22} />}
+              <span>Download CV</span>
+              <ArrowUpRight size={13} />
+            </a>
+
+            {/* Mobile Menu Button */}
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              className="lg:hidden p-2 rounded-full text-black border border-black/15 bg-[#f6f5ee] hover:bg-[#f8f8f3] cursor-pointer transition-colors"
+              aria-label="Toggle navigation"
+            >
+              {isOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
@@ -212,60 +203,34 @@ export default function Navbar() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.98 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden pointer-events-auto mx-4 mt-2 border border-[#E5E2DB] dark:border-[#2D2C28] bg-[#FAF9F6]/95 dark:bg-[#1F1E1B]/95 backdrop-blur-2xl px-4 pt-3 pb-6 rounded-2xl shadow-xl shadow-black/10 dark:shadow-black/40 max-h-[calc(100dvh-5rem)] overflow-y-auto"
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="lg:hidden bg-[#f8f8f3] border-b border-black/15 px-6 py-6 font-sans text-sm"
           >
-            <div className="flex flex-col gap-2">
-              {navLinks.map((link, index) => {
+            <div className="flex flex-col space-y-4">
+              {navLinks.map((link) => {
                 const isActive = activeSection === link.href.slice(1);
-                const Icon = link.icon;
                 return (
-                  <motion.a
+                  <a
                     key={link.name}
                     href={link.href}
-                    initial={shouldReduceMotion ? false : { opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.03, duration: 0.2 }}
                     onClick={(e) => handleLinkClick(e, link.href)}
-                    className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                    className={`flex items-center justify-between py-2 border-b border-black/10 transition-colors ${
                       isActive
-                        ? 'text-[#1A1A18] dark:text-[#FAF9F6] bg-[#EEECE6] dark:bg-[#292825] border border-[#E5E2DB] dark:border-[#383632] font-semibold'
-                        : 'text-[#5C5A55] dark:text-[#A8A49C] hover:text-[#1A1A18] dark:hover:text-[#FAF9F6] hover:bg-[#EEECE6] dark:hover:bg-[#292825]'
+                        ? 'text-black font-semibold'
+                        : 'text-black/60 hover:text-black'
                     }`}
                   >
-                    {Icon && (
-                      <Icon
-                        size={17}
-                        className={
-                          isActive
-                            ? 'text-[#1A1A18] dark:text-[#FAF9F6]'
-                            : 'text-[#9B9890] dark:text-[#78756E]'
-                        }
-                      />
-                    )}
                     <span>{link.name}</span>
-                  </motion.a>
+                  </a>
                 );
               })}
-
-              <div className="pt-3 mt-1 border-t border-[#E5E2DB] dark:border-[#2D2C28]">
-                <a
-                  href={resumePdf}
-                  download
-                  onClick={() => setIsOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#2C2C2A] hover:bg-[#3F3F3C] text-white dark:bg-[#EEECE6] dark:hover:bg-white dark:text-[#1A1A18] text-sm font-semibold border border-[#2C2C2A] dark:border-[#EEECE6] shadow-sm transition-colors"
-                >
-                  <Download size={16} className="text-white dark:text-[#1A1A18]" />
-                  <span>Download Resume</span>
-                </a>
-              </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

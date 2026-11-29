@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   SiCplusplus,
@@ -17,227 +16,150 @@ import {
   SiDocker,
   SiTypescript,
   SiExpo,
-  SiFigma,
+  SiExpress,
+  SiPrisma,
+  SiVite,
+  SiVercel,
+  SiRender,
+  SiInsomnia,
+  SiApachemaven,
+  SiZod,
+  SiJsonwebtokens,
+  SiMongodb,
 } from 'react-icons/si';
 import { FaJava, FaDatabase } from 'react-icons/fa';
-import { Code2 } from 'lucide-react';
-import SectionHeading from '../components/SectionHeading';
-import { FloatingDiamond, FloatingRing, SparkleStar, GridLines } from '../components/Decorations';
-import ScrollEliminate from '../components/ScrollEliminate';
+import { Activity, Bug, Globe, ShieldCheck } from 'lucide-react';
+import { revealBlock, staggerItem } from '../utils/motion';
 
 const skillCategories = [
   {
-    title: 'Languages',
+    code: '01',
+    title: 'Programming Languages',
     skills: [
-      { name: 'Java', icon: FaJava, color: '#f89820' },
-      { name: 'JavaScript', icon: SiJavascript, color: '#f7df1e' },
-      { name: 'TypeScript', icon: SiTypescript, color: '#3178c6' },
-      { name: 'Python', icon: SiPython, color: '#3776ab' },
-      { name: 'C++', icon: SiCplusplus, color: '#00599c' },
-      { name: 'SQL', icon: FaDatabase, color: '#00758f' },
-      { name: 'HTML5', icon: SiHtml5, color: '#e34f26' },
-      { name: 'CSS3', icon: SiCss, color: '#1572b6' },
+      { name: 'Java', icon: FaJava },
+      { name: 'JavaScript (ES6+)', icon: SiJavascript },
+      { name: 'TypeScript', icon: SiTypescript },
+      { name: 'Python', icon: SiPython },
+      { name: 'C++', icon: SiCplusplus },
+      { name: 'SQL', icon: FaDatabase },
     ],
   },
   {
-    title: 'Frameworks & Libraries',
+    code: '02',
+    title: 'Frontend & Mobile',
     skills: [
-      { name: 'React', icon: SiReact, color: '#61dafb' },
-      { name: 'Spring Boot', icon: SiSpringboot, color: '#6db33f' },
-      { name: 'Node.js', icon: SiNodedotjs, color: '#68a063' },
-      { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#38bdf8' },
+      { name: 'React', icon: SiReact },
+      { name: 'React Native', icon: SiReact },
+      { name: 'HTML5', icon: SiHtml5 },
+      { name: 'CSS3', icon: SiCss },
+      { name: 'Tailwind CSS', icon: SiTailwindcss },
+      { name: 'Responsive Design', icon: Globe },
     ],
   },
   {
+    code: '03',
+    title: 'Backend & APIs',
+    skills: [
+      { name: 'Node.js', icon: SiNodedotjs },
+      { name: 'Express.js', icon: SiExpress },
+      { name: 'Spring Boot', icon: SiSpringboot },
+      { name: 'REST APIs / HTTP', icon: Globe },
+      { name: 'JWT Authentication', icon: SiJsonwebtokens },
+      { name: 'Prisma ORM', icon: SiPrisma },
+      { name: 'Zod Validation', icon: SiZod },
+    ],
+  },
+  {
+    code: '04',
     title: 'Databases',
     skills: [
-      { name: 'PostgreSQL', icon: SiPostgresql, color: '#4169e1' },
-      { name: 'MySQL', icon: SiMysql, color: '#00758f' },
-      { name: 'MongoDB', icon: FaDatabase, color: '#47a248' },
-      { name: 'SQLite', icon: FaDatabase, color: '#003b57' },
+      { name: 'PostgreSQL', icon: SiPostgresql },
+      { name: 'Neon PostgreSQL', icon: SiPostgresql },
+      { name: 'MySQL', icon: SiMysql },
+      { name: 'MongoDB', icon: SiMongodb },
+      { name: 'Microsoft SQL Server', icon: FaDatabase },
     ],
   },
   {
-    title: 'Tools & DevOps',
+    code: '05',
+    title: 'Troubleshooting, Testing & Cloud',
     skills: [
-      { name: 'Docker', icon: SiDocker, color: '#2496ed' },
-      { name: 'Git', icon: SiGit, color: '#f05032' },
-      { name: 'GitHub', icon: SiGithub, color: '#e6edf3' },
-      { name: 'Expo', icon: SiExpo, color: '#316ca7' },
-      { name: 'Figma', icon: SiFigma, color: '#f24e1e' },
+      { name: 'API Testing (Insomnia)', icon: SiInsomnia },
+      { name: 'Debugging & Error Handling', icon: Bug },
+      { name: 'Validation & Health Checks', icon: Activity },
+      { name: 'Request Validation', icon: ShieldCheck },
+      { name: 'Git', icon: SiGit },
+      { name: 'GitHub', icon: SiGithub },
+      { name: 'Docker', icon: SiDocker },
+      { name: 'Vite', icon: SiVite },
+      { name: 'Maven', icon: SiApachemaven },
+      { name: 'Expo', icon: SiExpo },
+      { name: 'Vercel', icon: SiVercel },
+      { name: 'Render', icon: SiRender },
     ],
   },
 ];
 
-/**
- * Tracks dynamic grid column count for responsive one-by-one sequential stagger calculation
- */
-function useGridColumns() {
-  const [cols, setCols] = useState(() => {
-    if (typeof window === 'undefined') return 4;
-    const w = window.innerWidth;
-    if (w < 640) return 2;
-    if (w < 768) return 3;
-    return 4;
-  });
-
-  useEffect(() => {
-    const update = () => {
-      const w = window.innerWidth;
-      if (w < 640) setCols(2);
-      else if (w < 768) setCols(3);
-      else setCols(4);
-    };
-    window.addEventListener('resize', update, { passive: true });
-    window.addEventListener('orientationchange', update, { passive: true });
-    return () => {
-      window.removeEventListener('resize', update);
-      window.removeEventListener('orientationchange', update);
-    };
-  }, []);
-
-  return cols;
-}
-
 export default function Skills() {
   const shouldReduceMotion = useReducedMotion();
-  const gridCols = useGridColumns();
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.05,
-        delayChildren: 0.05,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 25 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: 'easeOut' },
-    },
-  };
 
   return (
     <section
       id="skills"
-      className="relative w-full py-24 md:py-32 bg-transparent overflow-hidden text-[#5C5A55] dark:text-[#A8A49C] transition-colors duration-300"
+      className="py-20 sm:py-28 font-sans bg-[#f8f8f3] text-ink border-t border-black/15 transition-colors duration-200"
     >
-      {/* Technical Background Grid Lines */}
-      <GridLines />
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <motion.div
+          {...revealBlock(shouldReduceMotion)}
+          className="mb-12 sm:mb-16 pb-6 border-b border-black/15"
+        >
+          <p className="font-mono text-xs uppercase tracking-widest text-[#2f5bb8] mb-2.5">
+            03 // Skills & Technologies
+          </p>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-black tracking-tight">
+            Technical Skills
+          </h2>
+          <p className="mt-4 text-black/60 text-base sm:text-lg max-w-2xl font-normal leading-relaxed">
+            Languages, frameworks, databases, and developer tools I use for building software applications and backend services.
+          </p>
+        </motion.div>
 
-      {/* Background glow - soft warm neutral */}
-      <motion.div
-        animate={
-          shouldReduceMotion
-            ? false
-            : { scale: [1, 1.08, 1], opacity: [0.35, 0.55, 0.35] }
-        }
-        transition={{ repeat: Infinity, duration: 8, ease: 'easeInOut' }}
-        className="absolute top-1/2 right-0 w-[280px] sm:w-[450px] h-[280px] sm:h-[450px] bg-[#E5E2DB]/50 dark:bg-[#2D2C28]/40 opacity-30 sm:opacity-50 rounded-full blur-[80px] sm:blur-[120px] translate-x-1/4 pointer-events-none transition-colors duration-300"
-      />
-
-      {/* --- MODERN DECORATIONS --- */}
-      <FloatingDiamond
-        className="top-16 left-[5%] sm:left-[8%]"
-        size="md"
-        delay={0.5}
-      />
-
-      <FloatingRing
-        className="bottom-20 right-[5%] sm:right-[8%]"
-        size="md"
-        delay={1}
-      />
-
-      <SparkleStar
-        className="top-1/3 right-[7%] sm:right-[12%]"
-        size="sm"
-        delay={1.5}
-      />
-      <SparkleStar
-        className="bottom-1/3 left-[6%] sm:left-[10%]"
-        size="md"
-        delay={0.7}
-      />
-
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
-        <SectionHeading
-          icon={Code2}
-          badge="Technical Proficiency"
-          title="Skills & Technologies"
-          subtitle="A comprehensive toolkit of languages, frameworks, and modern developer technologies"
-        />
-
-        <div className="space-y-12">
+        {/* Categories Stack */}
+        <div className="space-y-10">
           {skillCategories.map((category) => (
-            <div key={category.title} className="w-full">
-              {/* Category Heading with sticky pin and smooth text elimination */}
-              <div className="sticky top-20 sm:top-24 z-20 w-fit mb-5">
-                <ScrollEliminate preset="text" className="w-fit">
-                  <motion.h3
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.05 }}
-                    transition={{ duration: 0.55, ease: 'easeOut' }}
-                    className="px-3.5 py-1.5 rounded-full bg-[#FAF9F6]/90 dark:bg-[#1C1B18]/90 backdrop-blur-md border border-[#E5E2DB]/80 dark:border-[#2D2C28]/80 text-sm font-semibold text-[#1A1A18] dark:text-[#FAF9F6] flex items-center gap-2 shadow-2xs"
-                  >
-                    <span className="w-2 h-2 rounded-full bg-[#8A857C] dark:bg-[#B0ABA1]" />
-                    {category.title}
-                  </motion.h3>
-                </ScrollEliminate>
+            <div
+              key={category.title}
+              className="p-6 sm:p-8 bg-[#f6f5ee]/60 border border-black/15 rounded-[4px]"
+            >
+              {/* Category Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-6 border-b border-black/15 gap-2">
+                <h3 className="font-serif text-xl sm:text-2xl font-normal text-black">
+                  {category.title}
+                </h3>
+                <span className="font-mono text-xs text-[#2f5bb8] uppercase tracking-wider">
+                  {category.code}
+                </span>
               </div>
 
-              {/* Skills Grid: Badges eliminate one by one instead of all at once */}
-              <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.05 }}
-                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-2.5 sm:gap-3.5"
-              >
-                {category.skills.map((skill, index) => {
-                  // Stagger elimination progress across columns so badges eliminate one by one
-                  const col = index % gridCols;
-                  const stagger = col * 0.10;
-                  const fadeStart = Math.min(stagger, 0.35);
-                  const fadeEnd = Math.min(0.60 + stagger, 0.95);
-
+              {/* Skills Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
+                {category.skills.map((skill, idx) => {
+                  const Icon = skill.icon;
                   return (
-                    <ScrollEliminate
+                    <motion.div
                       key={skill.name}
-                      preset="badge"
-                      progressRange={[fadeStart, fadeEnd]}
-                      className="w-full h-full"
+                      {...staggerItem(shouldReduceMotion, idx, 0.06)}
+                      className="p-3 sm:p-3.5 bg-[#f8f8f3] border border-black/15 rounded-[4px] hover:border-[#2f5bb8] hover:bg-[#f6f5ee] hover:-translate-y-0.5 transition-[transform,border-color,background-color] duration-200 ease-out flex items-center gap-3 cursor-default"
                     >
-                      <motion.div
-                        variants={itemVariants}
-                        whileHover={
-                          shouldReduceMotion
-                            ? false
-                            : { y: -3, scale: 1.02 }
-                        }
-                        transition={{ duration: 0.2 }}
-                        className="group h-full flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 bg-[#FAF9F6] dark:bg-[#1F1E1B] rounded-xl sm:rounded-2xl border border-[#E5E2DB] dark:border-[#2D2C28] hover:border-[#8A857C]/40 dark:hover:border-[#B0ABA1]/40 hover:bg-[#EEECE6] dark:hover:bg-[#292825] shadow-sm shadow-black/5 transition-all duration-200 cursor-default select-none"
-                      >
-                        <skill.icon
-                          size={22}
-                          className="flex-shrink-0 transition-transform duration-200 group-hover:scale-115"
-                          style={{ color: skill.color }}
-                        />
-                        <span className="text-xs sm:text-sm font-medium text-[#2C2C2A] dark:text-[#EEECE6] group-hover:text-[#1A1A18] dark:group-hover:text-[#FAF9F6] transition-colors leading-snug">
-                          {skill.name}
-                        </span>
-                      </motion.div>
-                    </ScrollEliminate>
+                      <Icon size={17} className="text-[#2f5bb8] flex-shrink-0" />
+                      <span className="font-sans text-xs sm:text-sm font-medium text-black">
+                        {skill.name}
+                      </span>
+                    </motion.div>
                   );
                 })}
-              </motion.div>
+              </div>
             </div>
           ))}
         </div>
