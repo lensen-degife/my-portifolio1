@@ -24,6 +24,7 @@ export default function Navbar() {
   const shouldReduceMotion = useReducedMotion();
   const lastScrollY = useRef(0);
   const ignoreScrollUntilRef = useRef(0);
+  const navBarRef = useRef(null);
 
   // Auto-hide navbar on scroll down, show on scroll up (AfterQuery style)
   useEffect(() => {
@@ -107,13 +108,18 @@ export default function Navbar() {
 
     const target = document.querySelector(href);
     if (target) {
-      const navOffset = targetId === 'hero' ? 0 : 70;
+      const navHeight = navBarRef.current?.offsetHeight || 64;
+      const targetPosition =
+        targetId === 'hero'
+          ? 0
+          : Math.max(0, target.getBoundingClientRect().top + window.scrollY - navHeight);
+
       if (typeof window !== 'undefined' && window.__lenis) {
-        window.__lenis.scrollTo(target, { offset: -navOffset, immediate: true });
+        // Pass a numeric position so Lenis doesn't double-apply html scroll-padding-top
+        window.__lenis.scrollTo(targetPosition, { immediate: true });
       } else {
-        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navOffset;
         window.scrollTo({
-          top: Math.max(0, targetPosition),
+          top: targetPosition,
           behavior: 'instant',
         });
       }
@@ -147,7 +153,7 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-16 flex items-center justify-between">
+        <div ref={navBarRef} className="h-16 flex items-center justify-between">
           {/* Desktop Navigation Links (AfterQuery underline sweep) */}
           <nav className="hidden lg:flex items-center gap-7 font-sans text-sm font-medium">
             {navLinks.map((link) => {

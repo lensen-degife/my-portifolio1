@@ -16,7 +16,7 @@ export default function Projects() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="projects" className="py-20 sm:py-28 font-sans bg-[#f8f8f3] transition-colors duration-200">
+    <section id="projects" className="pt-8 pb-16 sm:pt-12 sm:pb-20 font-sans bg-[#f8f8f3] transition-colors duration-200">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div

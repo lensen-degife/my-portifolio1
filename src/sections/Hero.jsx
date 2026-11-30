@@ -6,7 +6,7 @@ import { FaLinkedin } from 'react-icons/fa';
 import Typed from 'typed.js';
 
 import resumePdf from '../assets/LensenDegifeCV1.pdf';
-import profileImage from '../assets/img3.png';
+import profileImage from '../assets/profile.jpg';
 import { revealBlock } from '../utils/motion';
 
 /**
@@ -58,11 +58,11 @@ export default function Hero() {
           className="mb-6 flex justify-center"
         >
           <div className="inline-flex flex-col items-center p-1.5 bg-[#f6f5ee] rounded-[4px] ring-1 ring-inset ring-black/15">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 mx-auto overflow-hidden rounded-[2px] bg-black/5">
+            <div className="w-20 h-20 mt-3 sm:w-24 sm:h-24 mx-auto overflow-hidden rounded-[2px] bg-black/5">
               <img
                 src={profileImage}
                 alt="Lensen Degife"
-                className="w-full h-full object-cover object-top filter grayscale contrast-105 hover:grayscale-0 transition-all duration-300"
+                className="w-full h-full object-cover object-[50%_10%] transition-transform duration-300 ease-out hover:scale-105"
               />
             </div>
             <p className="mt-1.5 text-center font-mono text-[9px] uppercase tracking-wider text-black/50">
@@ -119,7 +119,7 @@ export default function Hero() {
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#2f5bb8]" />
               <span className="uppercase text-[10px] tracking-wider text-black/40">STATUS:</span>
-              <span className="text-black font-medium">Open to Internships</span>
+              <span className="text-black font-medium">Open to Full/Part time | Freelance</span>
             </div>
           </div>
         </motion.div>

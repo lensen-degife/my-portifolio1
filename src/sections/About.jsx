@@ -35,7 +35,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="py-20 sm:py-28 font-sans bg-[#f8f8f3] text-ink border-t border-black/15 transition-colors duration-200"
+      className="pt-8 pb-16 sm:pt-12 sm:pb-20 font-sans bg-[#f8f8f3] text-ink border-t border-black/15 transition-colors duration-200"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
