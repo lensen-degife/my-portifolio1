@@ -5,9 +5,9 @@ export const SECTION_METADATA = {
   hero: {
     id: "hero",
     name: "Home",
-    badge: "Selected Work & Research",
+    badge: "Selected Work & Engineering",
     faviconFile: "hero.svg",
-    title: "Lensen Degife — Applied Systems & Software Research",
+    title: "Lensen Degife — Full-Stack & Backend Software Engineer",
   },
   about: {
     id: "about",

@@ -1,6 +1,6 @@
 /**
- * Project Data (Quiet, Honest, Academic Style)
- * Genuine, authentic wording for a 3rd-year Computer Science student.
+ * Project Data (Engineering Dossier Style)
+ * Focused on shipped full-stack web, mobile, backend, and AI/Web3 systems.
  */
 
 import ghostproofPreview from '../assets/ghostproof-preview.png';
@@ -132,7 +132,7 @@ export const projects = [
     category: 'Mobile App (React Native)',
     role: 'Mobile & Backend Developer',
     year: '2024',
-    collaborators: 'Student Project',
+    collaborators: 'Collaborative Project',
     shortDescription:
       'React Native mobile app for water payments, schedules, and problem reporting with a Node.js/TypeScript backend and Telebirr/CBE payment integration.',
     abstract:
@@ -161,13 +161,13 @@ export const projects = [
     category: 'Backend Microservice (Java)',
     role: 'Backend Developer',
     year: '2024',
-    collaborators: 'Coursework & Independent Study',
+    collaborators: 'Independent Backend Project',
     shortDescription:
       'RESTful catalog microservice built in Java with Spring Boot, PostgreSQL, and Swagger documentation.',
     abstract:
       'A backend catalog service engineered in Java with Spring Boot, featuring REST endpoints, validation, PostgreSQL persistence, and Docker containerization.',
     context:
-      'Built to explore modern backend architecture patterns, focusing on how a standalone product catalog service handles catalog data cleanly and reliably.',
+      'Designed to implement clean, maintainable backend microservice patterns for managing product catalog data with strict validation and reliable persistence.',
     approach:
       'Used Spring Boot with Spring Data JPA and layered architecture (Controllers, Services, Repositories, DTOs) to enforce clean separation of concerns.',
     process:
@@ -196,7 +196,7 @@ export const projects = [
     abstract:
       'A full-stack conversational web application built with a Spring Boot backend and React frontend to handle multi-turn chats with message history.',
     context:
-      'Wanted to explore building a chat interface that cleanly maintains conversation history on the server and provides formatted responses with code highlighting.',
+      'Engineered a conversational assistant interface that persists multi-turn dialogue history on the server and renders structured responses with code formatting.',
     approach:
       'Connected a Spring Boot REST API and PostgreSQL for conversation persistence with a React/TypeScript interface for responsive chat interactions.',
     process:
@@ -225,7 +225,7 @@ export const projects = [
     abstract:
       'An interactive job portal allowing users to search and filter job postings, submit applications, and manage listings through an admin view.',
     context:
-      'Created as a full-stack project to practice building a dual-view portal with public job search and administrative job creation.',
+      'Built a dual-view full-stack portal supporting public job discovery, candidate applications, and administrative listing management.',
     approach:
       'Used Spring Boot and MongoDB to store flexible job posting data, paired with a fast Vite/React frontend.',
     process:
@@ -254,7 +254,7 @@ export const projects = [
     abstract:
       'A responsive e-commerce web application featuring product browsing, cart management with local storage, and a checkout sequence.',
     context:
-      'Built to master shopping cart state management, client-side data persistence, and building responsive e-commerce user experiences.',
+      'Built a responsive storefront featuring modular React cart state management, client-side persistence, and a complete checkout sequence.',
     approach:
       'Structured a modular React frontend using context for cart state, backed by a Node.js/Express catalog API.',
     process:

@@ -1,6 +1,16 @@
 import { useState, useEffect } from 'react';
 import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 
+function isTouchOrMobileDevice() {
+  if (typeof window === 'undefined') return false;
+  return (
+    window.innerWidth < 768 ||
+    window.matchMedia('(pointer: coarse)').matches ||
+    'ontouchstart' in window ||
+    (navigator.maxTouchPoints && navigator.maxTouchPoints > 0)
+  );
+}
+
 /**
  * Editorial hairline scroll indicator (AfterQuery style)
  * Clean 2px indicator in deep academic blue (#2f5bb8)
@@ -8,29 +18,12 @@ import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 export default function ScrollProgress() {
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
-
-  const [isTouchOrMobile, setIsTouchOrMobile] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return (
-      window.innerWidth < 768 ||
-      window.matchMedia('(pointer: coarse)').matches ||
-      'ontouchstart' in window ||
-      (navigator.maxTouchPoints && navigator.maxTouchPoints > 0)
-    );
-  });
+  const [isTouchOrMobile, setIsTouchOrMobile] = useState(isTouchOrMobileDevice);
 
   useEffect(() => {
-    const check = () => {
-      setIsTouchOrMobile(
-        window.innerWidth < 768 ||
-        window.matchMedia('(pointer: coarse)').matches ||
-        'ontouchstart' in window ||
-        (navigator.maxTouchPoints && navigator.maxTouchPoints > 0)
-      );
-    };
-    check();
-    window.addEventListener('resize', check, { passive: true });
-    return () => window.removeEventListener('resize', check);
+    const syncDeviceType = () => setIsTouchOrMobile(isTouchOrMobileDevice());
+    window.addEventListener('resize', syncDeviceType, { passive: true });
+    return () => window.removeEventListener('resize', syncDeviceType);
   }, []);
 
   const springScale = useSpring(scrollYProgress, {

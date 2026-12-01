@@ -11,9 +11,9 @@ const entryGroups = [
         icon: Briefcase,
         title: 'Full Stack Developer Intern',
         organization: 'Vision Vertex Solutions',
-        badge: '3 months – Present',
+        badge: '3+ Months · Present',
         description:
-          'Working as a full-stack developer on web application features across the frontend, backend, and API layers while applying Node.js, REST API, and deployment skills in a professional team environment.',
+          'Building full-stack web features across frontend interfaces, backend services, and REST API layers using Node.js, modern databases, and cloud deployment workflows.',
         tags: ['Node.js', 'REST APIs', 'Full-Stack', 'Deployment'],
       },
       {
@@ -23,7 +23,7 @@ const entryGroups = [
         organization: 'ISHUB Summer Camp (Summer IS Bootcamp)',
         badge: 'Bootcamp',
         description:
-          'Learned Node.js and developed a fully functional REST API during the backend track of the Summer IS / ISHUB Summer Camp.',
+          'Built and shipped a functional REST API with Node.js and Git during the backend engineering track of the ISHUB Summer Camp.',
         tags: ['Node.js', 'REST API', 'Backend Engineering', 'Git'],
       },
     ],
@@ -38,7 +38,7 @@ const entryGroups = [
         organization: 'Vision Vertex × ISHUB',
         badge: 'Hackathon',
         description:
-          'Handled deployment and API integration for the team’s solution under hackathon sprint constraints.',
+          'Engineered API integration and cloud deployment for an AI agent solution under rapid hackathon sprint constraints.',
         tags: ['Deployment', 'API Integration', 'Team Collaboration'],
       },
       {
@@ -48,7 +48,7 @@ const entryGroups = [
         organization: 'IDEEZA',
         badge: 'Hackathon',
         description:
-          'Worked on hardware generation for a concept that detects veins in children in hospital settings.',
+          'Contributed to hardware generation and prototyping for a pediatric vein-detection concept designed for hospital care.',
         tags: ['Hardware Generation', 'Healthcare Concept', 'Prototyping'],
       },
       {
@@ -58,8 +58,8 @@ const entryGroups = [
         organization: 'Dev3Pack · Solana Ecosystem',
         badge: 'Hackathon',
         description:
-          'Built and shipped decentralized application workflows on Solana, exploring smart-contract integration, wallet onboarding, and rapid full-stack prototyping.',
-        tags: ['Solana', 'Web3', 'Next.js', 'Rapid Prototyping'],
+          'Built GhostProof, a Next.js AI-refereed escrow app on Solana Devnet with Pollar social wallet auth, QuickNode RPC vault metrics, prompt-injection defense, and ElevenLabs spoken verdicts.',
+        tags: ['Solana', 'Web3', 'Next.js', 'AI Security'],
       },
     ],
   },
@@ -73,7 +73,7 @@ const educationItems = [
     location: 'Addis Ababa, Ethiopia',
     period: '2024 – 2028',
     description:
-      'Currently pursuing a Bachelor of Science in Computer Science (3rd Year), focusing on data structures, algorithms, operating systems, database management, software engineering, and web technologies.',
+      'Pursuing a Bachelor of Science in Computer Science at Addis Ababa University, applying core foundations in data structures, algorithms, operating systems, relational databases, and software architecture to full-stack and backend engineering.',
     modules: [
       'Data Structures & Algorithms',
       'Database Management Systems (RDBMS)',
@@ -105,7 +105,7 @@ export default function Timeline() {
             Experience & Education
           </h2>
           <p className="mt-4 text-black/60 text-base sm:text-lg max-w-2xl font-normal leading-relaxed">
-            Industry internship, backend bootcamp training, hackathon builds, and computer science studies at Addis Ababa University.
+            Full-stack internship experience, backend engineering training, hackathon builds, and computer science foundations.
           </p>
         </motion.div>
 
@@ -122,7 +122,7 @@ export default function Timeline() {
                   <motion.div
                     key={`${item.organization}-${item.title}`}
                     {...staggerItem(shouldReduceMotion, idx, 0.14)}
-                    className="p-6 sm:p-8 bg-[#f6f5ee]/70 border border-black/15 rounded-[4px] flex flex-col justify-between hover:-translate-y-0.5 transition-transform duration-300 ease-out"
+                    className="p-6 sm:p-8 bg-ink/[0.045] border border-black/15 rounded-[4px] flex flex-col justify-between hover:-translate-y-0.5 transition-transform duration-300 ease-out"
                   >
                     <div>
                       <div className="flex items-center justify-between pb-3 mb-4 border-b border-black/15 gap-2">
@@ -173,7 +173,7 @@ export default function Timeline() {
               <motion.div
                 key={item.degree}
                 {...revealBlock(shouldReduceMotion, { y: 28, duration: 0.8 })}
-                className="p-6 sm:p-9 bg-[#f6f5ee]/70 border border-black/15 rounded-[4px]"
+                className="p-6 sm:p-9 bg-ink/[0.045] border border-black/15 rounded-[4px]"
               >
                 <div className="flex flex-col sm:flex-row sm:items-baseline justify-between pb-4 mb-6 border-b border-black/15 gap-2">
                   <div>

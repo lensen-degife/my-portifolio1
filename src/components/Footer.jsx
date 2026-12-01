@@ -23,7 +23,7 @@ export default function Footer() {
               Lensen Degife
             </div>
             <p className="font-sans text-xs text-black/50 mt-1">
-              BSc in Computer Science · Addis Ababa University
+              Full-Stack &amp; Backend Developer · Addis Ababa, Ethiopia
             </p>
           </div>
 

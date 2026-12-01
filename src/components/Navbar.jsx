@@ -3,6 +3,7 @@ import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import resumePdf from '../assets/LensenDegifeCV1.pdf';
 import { setSectionFavicon } from '../utils/favicons';
+import { getActiveSectionId } from '../utils/scrollSpy';
 
 const navLinks = [
   { name: 'Projects', href: '#projects' },
@@ -26,8 +27,13 @@ export default function Navbar() {
   const ignoreScrollUntilRef = useRef(0);
   const navBarRef = useRef(null);
 
-  // Auto-hide navbar on scroll down, show on scroll up (AfterQuery style)
+  // Auto-hide navbar on scroll down, show on scroll up, and track active section reliably
   useEffect(() => {
+    const syncActiveSection = () => {
+      const navHeight = navBarRef.current?.offsetHeight || 64;
+      setActiveSection(getActiveSectionId(navHeight));
+    };
+
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       setScrolled(currentScrollY > 20);
@@ -39,7 +45,6 @@ export default function Navbar() {
 
       if (currentScrollY <= 40) {
         setIsVisible(true);
-        setActiveSection('hero');
       } else {
         const delta = currentScrollY - lastScrollY.current;
         // Scrolling DOWN -> smoothly hide navbar
@@ -53,11 +58,17 @@ export default function Navbar() {
         }
       }
 
+      syncActiveSection();
       lastScrollY.current = currentScrollY;
     };
 
+    syncActiveSection();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', syncActiveSection, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', syncActiveSection);
+    };
   }, []);
 
   useEffect(() => {
@@ -72,26 +83,6 @@ export default function Navbar() {
     return () => {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, []);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: '-20% 0px -65% 0px' }
-    );
-
-    const sections = document.querySelectorAll('section[id]');
-    sections.forEach((section) => observer.observe(section));
-
-    return () => {
-      sections.forEach((section) => observer.unobserve(section));
     };
   }, []);
 

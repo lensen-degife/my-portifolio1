@@ -37,7 +37,7 @@ export default function Projects() {
             </div>
           </div>
           <p className="mt-4 text-black/60 text-base sm:text-lg max-w-2xl font-normal leading-relaxed">
-            A selection of full-stack web applications, backend microservices, and mobile tools built during coursework and independent research.
+            Full-stack web applications, backend microservices, mobile apps, and AI-powered Web3 systems built with React, Next.js, Node.js, Spring Boot, and PostgreSQL.
           </p>
         </motion.div>
 

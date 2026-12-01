@@ -86,8 +86,8 @@ const skillCategories = [
     skills: [
       { name: 'API Testing (Insomnia)', icon: SiInsomnia },
       { name: 'Debugging & Error Handling', icon: Bug },
-      { name: 'Validation & Health Checks', icon: Activity },
-      { name: 'Request Validation', icon: ShieldCheck },
+      { name: 'Health Checks & Monitoring', icon: Activity },
+      { name: 'Schema & Request Validation', icon: ShieldCheck },
       { name: 'Git', icon: SiGit },
       { name: 'GitHub', icon: SiGithub },
       { name: 'Docker', icon: SiDocker },
@@ -121,7 +121,7 @@ export default function Skills() {
             Technical Skills
           </h2>
           <p className="mt-4 text-black/60 text-base sm:text-lg max-w-2xl font-normal leading-relaxed">
-            Languages, frameworks, databases, and developer tools I use for building software applications and backend services.
+            Languages, frameworks, databases, and deployment tools I use to build full-stack web apps, mobile tools, and backend services.
           </p>
         </motion.div>
 
@@ -130,7 +130,7 @@ export default function Skills() {
           {skillCategories.map((category) => (
             <div
               key={category.title}
-              className="p-6 sm:p-8 bg-[#f6f5ee]/60 border border-black/15 rounded-[4px]"
+              className="p-6 sm:p-8 bg-ink/[0.045] border border-black/15 rounded-[4px]"
             >
               {/* Category Header */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-6 border-b border-black/15 gap-2">
@@ -150,7 +150,7 @@ export default function Skills() {
                     <motion.div
                       key={skill.name}
                       {...staggerItem(shouldReduceMotion, idx, 0.06)}
-                      className="p-3 sm:p-3.5 bg-[#f8f8f3] border border-black/15 rounded-[4px] hover:border-[#2f5bb8] hover:bg-[#f6f5ee] hover:-translate-y-0.5 transition-[transform,border-color,background-color] duration-200 ease-out flex items-center gap-3 cursor-default"
+                      className="p-3 sm:p-3.5 bg-[#f8f8f3] border border-black/15 rounded-[4px] hover:border-[#2f5bb8] hover:bg-ink/[0.045] hover:-translate-y-0.5 transition-[transform,border-color,background-color] duration-200 ease-out flex items-center gap-3 cursor-default"
                     >
                       <Icon size={17} className="text-[#2f5bb8] flex-shrink-0" />
                       <span className="font-sans text-xs sm:text-sm font-medium text-black">

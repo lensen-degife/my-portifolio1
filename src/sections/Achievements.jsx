@@ -1,7 +1,8 @@
+import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Trophy, GitBranch, Award, ArrowUpRight } from 'lucide-react';
-import udacityCert from '../assets/udacity.certificate.pdf';
-import simplilearnCert from '../assets/simplilearnCertificate.pdf';
+import { Trophy, GitBranch, Award } from 'lucide-react';
+import { certificates } from '../data/certificatesData';
+import CertificateModal from '../components/CertificateModal';
 import { revealBlock, staggerItem } from '../utils/motion';
 
 const achievements = [
@@ -11,7 +12,7 @@ const achievements = [
     title: '100+ Algorithmic Challenges Solved',
     subtitle: 'LeetCode Problem Solving',
     description:
-      'Continuous practice across data structures, algorithms, dynamic programming, and graph problems on LeetCode to build strong analytical and problem-solving skills.',
+      'Solved 100+ algorithmic challenges across data structures, dynamic programming, and graph theory on LeetCode to sharpen backend and systems problem-solving.',
   },
   {
     refId: '02',
@@ -19,35 +20,12 @@ const achievements = [
     title: 'Open Source Code Contributions',
     subtitle: 'GitHub Collaboration',
     description:
-      'Active contributions and collaboration on public developer codebases, practicing clean code, pull requests, and Git version control.',
-  },
-];
-
-const certificates = [
-  {
-    refId: 'CERT // 01',
-    title: 'Udacity Nanodegree / Certification',
-    issuer: 'Udacity',
-    year: '2024',
-    file: udacityCert,
-  },
-  {
-    refId: 'CERT // 02',
-    title: 'Simplilearn Professional Certificate',
-    issuer: 'Simplilearn',
-    year: '2024',
-    file: simplilearnCert,
-  },
-  {
-    refId: 'CERT // 03',
-    title: 'SQL & Relational Database Design',
-    issuer: 'Online Professional Academy',
-    year: '2024',
-    file: simplilearnCert,
+      'Active contributions to public developer repositories—shipping clean pull requests, resolving issues, and collaborating with Git version control.',
   },
 ];
 
 export default function Achievements() {
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -68,7 +46,7 @@ export default function Achievements() {
             Honors & Certifications
           </h2>
           <p className="mt-4 text-black/60 text-base sm:text-lg max-w-2xl font-normal leading-relaxed">
-            Problem-solving milestones and verified online certificates in software engineering.
+            Problem-solving milestones, hackathon recognition, and verified certificates in software engineering.
           </p>
         </motion.div>
 
@@ -80,7 +58,7 @@ export default function Achievements() {
               <motion.div
                 key={item.title}
                 {...staggerItem(shouldReduceMotion, idx, 0.14)}
-                className="p-6 sm:p-8 bg-[#f6f5ee]/70 border border-black/15 rounded-[4px] hover:-translate-y-0.5 transition-transform duration-300 ease-out"
+                className="p-6 sm:p-8 bg-ink/[0.045] border border-black/15 rounded-[4px] hover:-translate-y-0.5 transition-transform duration-300 ease-out"
               >
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-black/15">
                   <span className="font-mono text-xs uppercase tracking-wider text-[#2f5bb8]">
@@ -103,52 +81,98 @@ export default function Achievements() {
           })}
         </div>
 
-        {/* Verified Certificates Index */}
+        {/* Verified Certificates Index (Structured like Projects) */}
         <div className="pt-8 border-t border-black/15">
-          <div className="flex items-center gap-2 mb-6">
-            <Award size={16} className="text-[#2f5bb8]" />
-            <h3 className="font-mono text-xs uppercase tracking-widest text-black/60">
-              Certificates & Course Completions
-            </h3>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <div className="flex items-center gap-2">
+              <Award size={16} className="text-[#2f5bb8]" />
+              <h3 className="font-mono text-xs uppercase tracking-widest text-black/60">
+                Certificates & Course Completions
+              </h3>
+            </div>
+            <div className="font-mono text-xs text-black/50 tracking-wider uppercase">
+              [ {String(certificates.length).padStart(2, '0')} Certificates ]
+            </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {certificates.map((cert, idx) => (
+          <div className="border-b border-black/15">
+            {certificates.map((cert) => (
               <motion.div
-                key={cert.title}
-                {...staggerItem(shouldReduceMotion, idx, 0.12)}
-                className="p-5 sm:p-6 bg-[#f6f5ee]/50 border border-black/15 rounded-[4px] flex flex-col justify-between hover:-translate-y-0.5 transition-transform duration-300 ease-out"
+                key={cert.id}
+                {...staggerItem(shouldReduceMotion, 0)}
+                role="button"
+                tabIndex={0}
+                onClick={() => setSelectedCertificate(cert)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedCertificate(cert);
+                  }
+                }}
+                className="group grid grid-cols-1 sm:grid-cols-[auto_1fr] items-start gap-5 sm:gap-6 py-6 border-t border-black/15 transition-transform duration-300 ease-out hover:-translate-y-0.5 cursor-pointer md:grid-cols-[auto_1fr_auto]"
               >
-                <div>
-                  <div className="flex items-center justify-between font-mono text-[11px] text-black/50 mb-2">
-                    <span className="text-[#2f5bb8]">{cert.refId}</span>
-                    <span>{cert.year}</span>
+                {/* Certificate Image Thumbnail */}
+                <div className="w-full sm:w-[200px] md:w-[224px] lg:w-[248px] shrink-0">
+                  <div className="aspect-[16/11] w-full overflow-hidden rounded-[4px] border border-black/15 bg-ink/[0.045] p-1.5">
+                    <img
+                      src={cert.image}
+                      alt={`${cert.title} certificate`}
+                      draggable={false}
+                      className="w-full h-full object-contain transition-transform duration-300 ease-out group-hover:scale-[1.02] select-none"
+                    />
+                  </div>
+                </div>
+
+                {/* Middle Content */}
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 mb-1.5 font-mono text-[11px] uppercase tracking-wider text-[#2f5bb8]">
+                    <span>Certificate {cert.refId}</span>
+                    {cert.highlight && (
+                      <span className="px-1.5 py-0.5 rounded-[2px] bg-black/5 text-black/70 text-[10px]">
+                        {cert.highlight}
+                      </span>
+                    )}
                   </div>
 
-                  <h4 className="font-serif text-lg font-normal text-black mb-1">
+                  <h4 className="font-serif text-xl sm:text-2xl font-normal text-black tracking-[-0.01em] text-balance leading-[1.18] transition-opacity duration-150 group-hover:opacity-70">
                     {cert.title}
                   </h4>
-                  <p className="font-sans text-xs text-black/50 mb-4">
-                    Issued by {cert.issuer}
+
+                  {/* Issuer / Date / Type */}
+                  <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-sans text-sm leading-none text-black/60">
+                    <span>{cert.issuer}</span>
+                    <span className="hidden text-black/20 md:inline">·</span>
+                    <time className="w-full font-medium text-black/40 md:w-auto">{cert.date}</time>
+                    <span className="hidden text-black/20 md:inline">·</span>
+                    <span className="italic text-black/50">{cert.type}</span>
+                  </div>
+
+                  {/* Description */}
+                  <p className="mt-2.5 font-sans text-sm leading-relaxed text-black/65 line-clamp-2 max-w-2xl">
+                    {cert.shortDescription}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-black/15">
-                  <a
-                    href={cert.file}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#2f5bb8] hover:underline"
-                  >
-                    <span>View Certificate [PDF]</span>
-                    <ArrowUpRight size={13} />
-                  </a>
+                {/* Right Column: "View details ↗" (no download link) */}
+                <div className="flex items-center gap-3 mt-1 w-fit font-sans text-sm sm:col-start-2 sm:row-start-2 sm:mt-2 md:col-start-3 md:row-start-1 md:mt-0 md:self-start md:pt-1">
+                  <span className="inline-flex items-center gap-1 text-black/80 transition-colors duration-150 group-hover:text-[#2f5bb8] font-medium">
+                    <span>View details</span>
+                    <span className="transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      ↗
+                    </span>
+                  </span>
                 </div>
               </motion.div>
             ))}
           </div>
         </div>
       </div>
+
+      <CertificateModal
+        certificate={selectedCertificate}
+        isOpen={Boolean(selectedCertificate)}
+        onClose={() => setSelectedCertificate(null)}
+      />
     </section>
   );
 }

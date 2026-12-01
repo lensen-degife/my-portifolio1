@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { setSectionFavicon, SECTION_METADATA } from '../utils/favicons';
+import { getActiveSectionId } from '../utils/scrollSpy';
 
 export function useDynamicFavicon() {
   const [activeSection, setActiveSection] = useState(() => {
@@ -27,34 +28,14 @@ export function useDynamicFavicon() {
       }
     };
 
-    // 1. IntersectionObserver to detect which section is currently centered/active
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const sectionId = entry.target.id;
-            updateActiveSection(sectionId);
-          }
-        });
-      },
-      {
-        rootMargin: '-20% 0px -55% 0px',
-        threshold: 0.1,
-      }
-    );
-
-    const sections = document.querySelectorAll('section[id]');
-    sections.forEach((section) => observer.observe(section));
-
-    // 3. Scroll listener to reset to hero when user is at the very top (guarded to prevent DOM thrashing)
-    const handleScroll = () => {
-      if (window.scrollY < 60 && currentActive !== 'hero') {
-        updateActiveSection('hero');
-      }
+    const syncFromScroll = () => {
+      updateActiveSection(getActiveSectionId(64));
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
 
-    // 4. Hashchange listener
+    syncFromScroll();
+    window.addEventListener('scroll', syncFromScroll, { passive: true });
+    window.addEventListener('resize', syncFromScroll, { passive: true });
+
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
       if (hash) {
@@ -64,8 +45,8 @@ export function useDynamicFavicon() {
     window.addEventListener('hashchange', handleHashChange);
 
     return () => {
-      sections.forEach((section) => observer.unobserve(section));
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('scroll', syncFromScroll);
+      window.removeEventListener('resize', syncFromScroll);
       window.removeEventListener('hashchange', handleHashChange);
     };
   }, []);

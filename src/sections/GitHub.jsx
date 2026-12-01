@@ -185,7 +185,7 @@ export default function GitHub() {
               <motion.div
                 key={item.key}
                 {...staggerItem(shouldReduceMotion, index, 0.1)}
-                className={`p-4 sm:p-5 bg-[#f6f5ee]/70 border border-black/15 rounded-[4px] hover:-translate-y-0.5 transition-transform duration-300 ease-out ${
+                className={`p-4 sm:p-5 bg-ink/[0.045] border border-black/15 rounded-[4px] hover:-translate-y-0.5 transition-transform duration-300 ease-out ${
                   index === 4 ? 'col-span-2 sm:col-span-1' : ''
                 }`}
               >
@@ -219,7 +219,7 @@ export default function GitHub() {
         {/* Contribution Calendar Container */}
         <motion.div
           {...revealBlock(shouldReduceMotion, { y: 28, delay: 0.15, duration: 0.8 })}
-          className="p-6 sm:p-8 bg-[#f6f5ee]/60 border border-black/15 rounded-[4px]"
+          className="p-6 sm:p-8 bg-ink/[0.045] border border-black/15 rounded-[4px]"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-black/15">
             <div className="flex items-center gap-2.5">
