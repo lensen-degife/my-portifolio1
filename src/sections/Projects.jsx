@@ -1,19 +1,28 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import { projects } from '../data/projectsData';
 import ProjectDossierModal from '../components/ProjectDossierModal';
 import LiveProjectPreview from '../components/LiveProjectPreview';
-import { revealBlock, staggerItem } from '../utils/motion';
+import { revealBlock, staggerItem, BRAND_EASE } from '../utils/motion';
+
+const liveProjects = projects.filter((project) => Boolean(project.live));
+const nonLiveProjects = projects.filter((project) => !project.live);
 
 /**
  * Projects Section (Clean, Quiet, Editorial Style)
- * Muted square thumbnail + Title + Role/Collaborators/Date + Short description + "Read more →"
+ * Muted square thumbnail + Title + Role/Collaborators/Date + Short description + "Read notes ↗"
+ * Displays live-preview projects initially, with a toggle link to show additional projects.
  */
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [showAllProjects, setShowAllProjects] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+
+  const visibleProjects = showAllProjects
+    ? [...liveProjects, ...nonLiveProjects]
+    : liveProjects;
 
   return (
     <section id="projects" className="pt-8 pb-16 sm:pt-12 sm:pb-20 font-sans bg-[#f8f8f3] transition-colors duration-200">
@@ -33,7 +42,7 @@ export default function Projects() {
               </h2>
             </div>
             <div className="font-mono text-xs text-black/50 tracking-wider uppercase">
-              [ {String(projects.length).padStart(2, '0')} Projects ]
+              [ {String(visibleProjects.length).padStart(2, '0')} Projects ]
             </div>
           </div>
           <p className="mt-4 text-black/60 text-base sm:text-lg max-w-2xl font-normal leading-relaxed">
@@ -43,10 +52,23 @@ export default function Projects() {
 
         {/* Clean AfterQuery-Style Vertical Project List */}
         <div className="border-b border-black/15">
-          {projects.map((project, index) => (
+          {visibleProjects.map((project, index) => {
+            const motionProps = project.live
+              ? staggerItem(shouldReduceMotion, 0)
+              : {
+                  initial: shouldReduceMotion ? false : { opacity: 0, y: 16 },
+                  animate: { opacity: 1, y: 0 },
+                  transition: {
+                    duration: shouldReduceMotion ? 0 : 0.45,
+                    delay: shouldReduceMotion ? 0 : Math.min(index - liveProjects.length, 4) * 0.06,
+                    ease: BRAND_EASE,
+                  },
+                };
+
+            return (
             <motion.div
               key={project.id}
-              {...staggerItem(shouldReduceMotion, 0)}
+              {...motionProps}
               onClick={() => setSelectedProject(project)}
               className="group grid grid-cols-1 sm:grid-cols-[auto_1fr] items-start gap-5 sm:gap-6 py-6 border-t border-black/15 transition-transform duration-300 ease-out hover:-translate-y-0.5 cursor-pointer md:grid-cols-[auto_1fr_auto]"
             >
@@ -130,8 +152,27 @@ export default function Projects() {
                 )}
               </div>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
+
+        {nonLiveProjects.length > 0 && (
+          <div className="mt-8 flex justify-center sm:justify-start">
+            <button
+              type="button"
+              onClick={() => setShowAllProjects((prev) => !prev)}
+              aria-expanded={showAllProjects}
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-black/80 hover:text-[#2f5bb8] border-b border-black/25 hover:border-[#2f5bb8] pb-1 transition-colors cursor-pointer"
+            >
+              <span>
+                {showAllProjects
+                  ? 'Show fewer projects'
+                  : `Show more projects (${nonLiveProjects.length})`}
+              </span>
+              {showAllProjects ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Project Notes Modal */}

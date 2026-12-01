@@ -17,8 +17,6 @@ const LOGO_SLOTS = [
     src: ishubLogo,
     xPct: 0.86,
     yPct: 0.26,
-    narrowX: 0.82,
-    narrowY: 0.25,
     size: 90,
     alpha: 0.88,
     phase: 0.0,
@@ -29,8 +27,6 @@ const LOGO_SLOTS = [
     src: dev3packLogo,
     xPct: 0.71,
     yPct: 0.4,
-    narrowX: 0.72,
-    narrowY: 0.39,
     size: 88,
     alpha: 0.88,
     phase: 1.2,
@@ -41,8 +37,6 @@ const LOGO_SLOTS = [
     src: aauLogo,
     xPct: 0.88,
     yPct: 0.52,
-    narrowX: 0.86,
-    narrowY: 0.52,
     size: 94,
     alpha: 0.88,
     phase: 2.3,
@@ -53,8 +47,6 @@ const LOGO_SLOTS = [
     src: visionVertexLogo,
     xPct: 0.72,
     yPct: 0.66,
-    narrowX: 0.73,
-    narrowY: 0.66,
     size: 120,
     alpha: 0.88,
     phase: 3.5,
@@ -65,8 +57,6 @@ const LOGO_SLOTS = [
     src: ideezaLogo,
     xPct: 0.86,
     yPct: 0.8,
-    narrowX: 0.83,
-    narrowY: 0.8,
     size: 100,
     alpha: 0.88,
     phase: 4.7,
@@ -119,32 +109,64 @@ function drawPulseClusters(ctx, width, height, t) {
 
 function drawHalftoneLogos(ctx, width, height, elapsed, t, loadedLogos, shouldReduceMotion) {
   const isNarrow = width < 900;
+  const mobileMargin = 90;
+  const mobileTrackWidth = Math.max(LOGO_SLOTS.length * 136, width + mobileMargin * 2);
+  const mobileStride = mobileTrackWidth / LOGO_SLOTS.length;
+  const mobileSpeed = 40;
+  const mobileBaseY = height - 66;
+
   LOGO_SLOTS.forEach((slot, idx) => {
     const asset = loadedLogos.get(slot.id);
     if (!asset) return;
 
     const growProgress = shouldReduceMotion
       ? 1
-      : Math.min(1, Math.max(0, (elapsed - idx * 0.14) / 0.75));
+      : Math.min(1, Math.max(0, (elapsed - idx * (isNarrow ? 0.08 : 0.14)) / (isNarrow ? 0.6 : 0.75)));
     const easedGrow = 1 - Math.pow(1 - growProgress, 3);
     if (easedGrow <= 0.01) return;
 
-    const targetMax = (isNarrow ? slot.size * 0.64 : slot.size) * easedGrow;
+    const targetMax = (isNarrow ? Math.min(slot.size * 0.64, 72) : slot.size) * easedGrow;
     const drawW = asset.aspect >= 1 ? targetMax : targetMax * asset.aspect;
     const drawH = asset.aspect >= 1 ? targetMax / asset.aspect : targetMax;
 
-    const driftX = shouldReduceMotion ? 0 : Math.sin(t * 0.7 + slot.phase) * 4;
-    const driftY = shouldReduceMotion ? 0 : Math.cos(t * 0.85 + slot.phase) * 5;
+    let cx;
+    let cy;
+    let alpha;
 
-    const cx = (isNarrow ? slot.narrowX : slot.xPct) * width + driftX;
-    const cy = (isNarrow ? slot.narrowY : slot.yPct) * height + driftY;
+    if (isNarrow) {
+      if (shouldReduceMotion) {
+        cx = ((idx + 0.5) / LOGO_SLOTS.length) * width;
+        cy = mobileBaseY;
+        alpha = slot.alpha * 0.9;
+      } else {
+        const rawOffset = (idx * mobileStride - t * mobileSpeed) % mobileTrackWidth;
+        cx = ((rawOffset + mobileTrackWidth) % mobileTrackWidth) - mobileMargin;
+        cy = mobileBaseY + Math.sin(t * 1.2 + slot.phase) * 3.5;
 
-    const startX = Math.round((cx - drawW * 0.5) / BAR_PITCH) * BAR_PITCH;
+        const edgeFadeWidth = 44;
+        const leftFade = Math.min(1, Math.max(0, (cx + drawW * 0.35) / edgeFadeWidth));
+        const rightFade = Math.min(1, Math.max(0, (width - (cx - drawW * 0.35)) / edgeFadeWidth));
+        const edgeAlpha = Math.min(leftFade, rightFade);
+        if (edgeAlpha <= 0.01) return;
+
+        alpha = slot.alpha * 0.92 * easedGrow * edgeAlpha;
+      }
+    } else {
+      const driftX = shouldReduceMotion ? 0 : Math.sin(t * 0.7 + slot.phase) * 4;
+      const driftY = shouldReduceMotion ? 0 : Math.cos(t * 0.85 + slot.phase) * 5;
+      cx = slot.xPct * width + driftX;
+      cy = slot.yPct * height + driftY;
+      alpha = slot.alpha * easedGrow;
+    }
+
+    const startX = isNarrow
+      ? cx - drawW * 0.5
+      : Math.round((cx - drawW * 0.5) / BAR_PITCH) * BAR_PITCH;
     const topY = cy - drawH * 0.5;
     const numSlices = Math.max(1, Math.floor(drawW / BAR_PITCH));
 
     ctx.save();
-    ctx.globalAlpha = (isNarrow ? slot.alpha * 0.9 : slot.alpha) * easedGrow;
+    ctx.globalAlpha = alpha;
 
     for (let s = 0; s < numSlices; s++) {
       const normS = numSlices > 1 ? s / (numSlices - 1) : 0.5;
@@ -276,8 +298,8 @@ export default function HeroHalftoneCanvas() {
       <div
         className="absolute inset-0"
         style={{
-          maskImage: 'linear-gradient(to bottom, black 0%, black 88%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 88%, transparent 100%)',
+          maskImage: 'linear-gradient(to bottom, black 0%, black 94%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 94%, transparent 100%)',
         }}
       >
         <canvas ref={canvasRef} className="block w-full h-full" />

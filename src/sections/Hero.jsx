@@ -15,7 +15,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex items-center justify-center min-h-[100svh] pt-28 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 font-sans bg-[#f8f8f3] text-ink overflow-hidden transition-colors duration-200"
+      className="relative flex items-center justify-center min-h-[100svh] pt-24 sm:pt-28 min-[900px]:pt-32 pb-36 sm:pb-40 min-[900px]:pb-20 px-4 sm:px-6 lg:px-8 font-sans bg-[#f8f8f3] text-ink overflow-hidden transition-colors duration-200"
     >
       {/* AfterQuery Data-Partnerships Style Halftone Canvas & Gradient Band */}
       <HeroHalftoneCanvas />
@@ -85,7 +85,7 @@ export default function Hero() {
           {/* Scroll Cue */}
           <motion.div
             {...revealBlock(shouldReduceMotion, { y: 16, delay: 0.32, duration: 0.8 })}
-            className="mt-10 sm:mt-12 flex justify-start"
+            className="mt-8 sm:mt-10 min-[900px]:mt-12 flex justify-start"
           >
             <a
               href="#projects"
