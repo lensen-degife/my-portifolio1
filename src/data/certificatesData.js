@@ -3,10 +3,11 @@
  * Each certificate is stored as an image asset and opens a detailed dossier modal without download links.
  */
 
-import dev3packCertImg from '../assets/dev3pack-hackathon-certificate-5n28gtzwok1i.png';
-import visionxisCertImg from '../assets/visionxis-certificate.png';
-import udacityCertImg from '../assets/udacity-certificate.png';
-import simplilearnCertImg from '../assets/simplilearn-certificate.png';
+import dev3packCertImg from '../assets/certificates/dev3pack-hackathon-certificate-5n28gtzwok1i.png';
+import ideezaCertImg from '../assets/certificates/Screenshot from 2026-10-28 14-33-56.png';
+import visionxisCertImg from '../assets/certificates/visionxis-certificate.png';
+import udacityCertImg from '../assets/certificates/udacity-certificate.png';
+import simplilearnCertImg from '../assets/certificates/simplilearn-certificate.png';
 
 export const certificates = [
   {
@@ -80,8 +81,38 @@ export const certificates = [
     image: visionxisCertImg,
   },
   {
-    id: 'udacity-programming-fundamentals',
+    id: 'ishub-ideeza-hackathon',
     refId: '03',
+    type: 'Certificate of Achievement · 1st Place',
+    title: 'ISHub × IDEEZA 4-Hour Hackathon',
+    issuer: 'IDEEZA × ISHUB · Addis Ababa University',
+    date: 'October 26, 2026',
+    year: '2026',
+    recipient: 'Lensen Degife',
+    signatories: 'Natnael Alemayehu (IDEEZA)',
+    highlight: '1st Place Winner',
+    shortDescription:
+      'Won 1st place at the ISHub × IDEEZA 4-Hour Hackathon at Addis Ababa University for rapid hardware generation and prototyping.',
+    abstract:
+      'Certificate of Achievement awarded for winning 1st place at the ISHub × IDEEZA 4-Hour Hackathon held on October 26, 2026 at Addis Ababa University, contributing to hardware generation and prototyping for a pediatric vein-detection concept designed for hospital care.',
+    sections: [
+      {
+        code: '01 // Hackathon Challenge',
+        heading: 'Rapid 4-Hour Prototyping Sprint',
+        body: 'Collaborated under an intensive 4-hour sprint at Addis Ababa University to design and prototype a pediatric vein-detection hardware concept tailored for hospital care.',
+      },
+      {
+        code: '02 // Recognition & Signatory',
+        heading: '1st Place Award',
+        body: 'Awarded 1st place on October 26, 2026 at Addis Ababa University and signed by Natnael Alemayehu (IDEEZA).',
+      },
+    ],
+    topics: ['1st Place', 'Hardware Generation', 'Prototyping', 'Healthcare Concept', 'Hackathon Sprint'],
+    image: ideezaCertImg,
+  },
+  {
+    id: 'udacity-programming-fundamentals',
+    refId: '04',
     type: 'Verified Certificate of Nanodegree Program Completion',
     title: 'Programming Fundamentals',
     issuer: 'Udacity · Five Million Ethiopian Coders',
@@ -112,7 +143,7 @@ export const certificates = [
   },
   {
     id: 'simplilearn-intro-cpp',
-    refId: '04',
+    refId: '05',
     type: 'Certificate of Completion',
     title: 'Introduction to C++',
     issuer: 'Simplilearn SkillUP',

@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import resumePdf from '../assets/LensenDegifeCV1.pdf';
 import { setSectionFavicon } from '../utils/favicons';
 import { getActiveSectionId } from '../utils/scrollSpy';
 
@@ -15,7 +14,7 @@ const navLinks = [
   { name: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ onOpenCv }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
@@ -172,16 +171,19 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Action: Download CV Button (AfterQuery pill press) */}
+          {/* Action: View CV Button (AfterQuery pill press) */}
           <div className="flex items-center gap-3 ml-auto">
-            <a
-              href={resumePdf}
-              download
+            <button
+              type="button"
+              onClick={() => {
+                setIsOpen(false);
+                onOpenCv?.();
+              }}
               className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-black/90 hover:bg-black text-white font-sans text-xs font-medium tracking-wide transition-[scale,background-color,color,opacity] duration-150 ease-out active:scale-[0.96] shadow-xs cursor-pointer"
             >
-              <span>Download CV</span>
+              <span>View CV</span>
               <ArrowUpRight size={13} />
-            </a>
+            </button>
 
             {/* Mobile Menu Button */}
             <button

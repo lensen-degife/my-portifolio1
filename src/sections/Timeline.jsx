@@ -34,7 +34,7 @@ const entryGroups = [
       {
         refCode: '03 // HACKATHON',
         icon: Code2,
-        title: 'Vision Vertex × ISHUB Hackathon',
+        title: 'Vision Vertex × ISHUB AI Agent Hackathon',
         organization: 'Vision Vertex × ISHUB',
         badge: 'Hackathon',
         description:
@@ -44,18 +44,18 @@ const entryGroups = [
       {
         refCode: '04 // HACKATHON',
         icon: Code2,
-        title: 'IDEEZA Hackathon',
-        organization: 'IDEEZA',
-        badge: 'Hackathon',
+        title: 'ISHub × IDEEZA 4-Hour Hackathon',
+        organization: 'IDEEZA × ISHUB · Addis Ababa University',
+        badge: '1st Place · Hackathon',
         description:
-          'Contributed to hardware generation and prototyping for a pediatric vein-detection concept designed for hospital care.',
-        tags: ['Hardware Generation', 'Healthcare Concept', 'Prototyping'],
+          'Won 1st place contributing to hardware generation and prototyping for a pediatric vein-detection concept designed for hospital care.',
+        tags: ['1st Place', 'Hardware Generation', 'Healthcare Concept', 'Prototyping'],
       },
       {
         refCode: '05 // HACKATHON',
         icon: Code2,
-        title: 'Dev3Pack Solana Hackathon',
-        organization: 'Dev3Pack · Solana Ecosystem',
+        title: 'Dev3pack Global Hackathon',
+        organization: 'Dev3pack · Solana Ecosystem',
         badge: 'Hackathon',
         description:
           'Built GhostProof, a Next.js AI-refereed escrow app on Solana Devnet with Pollar social wallet auth, QuickNode RPC vault metrics, prompt-injection defense, and ElevenLabs spoken verdicts.',

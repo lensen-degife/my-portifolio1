@@ -1,7 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, Download, Mail } from 'lucide-react';
+import { ArrowDown, FileText, Mail } from 'lucide-react';
 
-import resumePdf from '../assets/LensenDegifeCV1.pdf';
 import HeroHalftoneCanvas from '../components/HeroHalftoneCanvas';
 import { revealBlock } from '../utils/motion';
 
@@ -9,7 +8,7 @@ import { revealBlock } from '../utils/motion';
  * Editorial Hero Section (AfterQuery Data-Partnerships style)
  * Left-aligned single-screen introduction with status indicator and halftone logos on the right.
  */
-export default function Hero() {
+export default function Hero({ onOpenCv }) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -63,14 +62,14 @@ export default function Hero() {
             {...revealBlock(shouldReduceMotion, { y: 28, delay: 0.26, duration: 0.8 })}
             className="flex flex-wrap items-center justify-start gap-3 font-sans text-xs sm:text-sm"
           >
-            <a
-              href={resumePdf}
-              download
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-black text-white font-medium rounded-[4px] hover:opacity-85 active:scale-[0.96] transition-[scale,background-color,color,opacity] duration-150 ease-out"
+            <button
+              type="button"
+              onClick={onOpenCv}
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-black text-white font-medium rounded-[4px] hover:opacity-85 active:scale-[0.96] transition-[scale,background-color,color,opacity] duration-150 ease-out cursor-pointer"
             >
-              <Download size={14} />
-              <span>Resume [PDF]</span>
-            </a>
+              <FileText size={14} />
+              <span>View CV</span>
+            </button>
 
             <a
               href="#contact"

@@ -23,9 +23,9 @@ const stats = [
   },
   {
     icon: Award,
-    value: '4',
+    value: '5',
     label: 'Verified Certificates',
-    sub: 'Dev3pack, Vision Vertex, Udacity & Simplilearn',
+    sub: 'Dev3pack, Vision Vertex, IDEEZA, Udacity & Simplilearn',
   },
 ];
 

@@ -3,9 +3,20 @@
  * Focused on shipped full-stack web, mobile, backend, and AI/Web3 systems.
  */
 
-import ghostproofPreview from '../assets/ghostproof-preview.png';
-import taskManagementPreview from '../assets/task-management-preview.png';
-import studySupportPreview from '../assets/study-support-preview.png';
+import ghostproofPreview from '../assets/projectsPreview/GhostProof/ghostproof-preview.png';
+import ghostproofDashboard from '../assets/projectsPreview/GhostProof/s.png';
+import ghostproofEscrows from '../assets/projectsPreview/GhostProof/l.png';
+import ghostproofDefense from '../assets/projectsPreview/GhostProof/n.png';
+import ghostproofPersistence from '../assets/projectsPreview/GhostProof/o.png';
+
+import taskManagementPreview from '../assets/projectsPreview/TaskAndProject/task-management-preview.png';
+import taskManagementDashboard from '../assets/projectsPreview/TaskAndProject/Screenshot from 2026-11-27 19-51-00.png';
+
+import studySupportPreview from '../assets/projectsPreview/StudySupportAi/study-support-preview.png';
+import studySupportDashboard from '../assets/projectsPreview/StudySupportAi/Screenshot from 2026-12-01 12-52-56.png';
+import studySupportQuizzes from '../assets/projectsPreview/StudySupportAi/Screenshot from 2026-11-27 19-57-01.png';
+import studySupportPlans from '../assets/projectsPreview/StudySupportAi/Screenshot from 2026-12-01 12-53-07.png';
+
 import stockflowPreview from '../assets/stockflow-preview.png';
 
 export const projects = [
@@ -37,6 +48,33 @@ export const projects = [
     embeddable: false,
     highlight: 'Live on Solana Devnet',
     image: ghostproofPreview,
+    images: [
+      {
+        src: ghostproofPreview,
+        alt: 'GhostProof landing page',
+        caption: 'Landing page & Solana Devnet escrow overview',
+      },
+      {
+        src: ghostproofDashboard,
+        alt: 'GhostProof dashboard metrics',
+        caption: 'Dashboard // Escrow vault metrics & bounty volume',
+      },
+      {
+        src: ghostproofEscrows,
+        alt: 'GhostProof Solana escrows view',
+        caption: 'Escrows // Active Solana Devnet bounty vaults',
+      },
+      {
+        src: ghostproofDefense,
+        alt: 'GhostProof 5-layer prompt-injection defense matrix',
+        caption: 'Submit Work // 5-Layer Prompt-Injection Defense Matrix',
+      },
+      {
+        src: ghostproofPersistence,
+        alt: 'GhostProof persistence monitor',
+        caption: 'Persistence Monitor // Content fingerprinting & tranche checks',
+      },
+    ],
   },
   {
     id: 'task-and-project-management',
@@ -66,6 +104,18 @@ export const projects = [
     embeddable: false,
     highlight: 'Live Deployment',
     image: taskManagementPreview,
+    images: [
+      {
+        src: taskManagementPreview,
+        alt: 'PlanWithMe login screen',
+        caption: 'Authentication // PlanWithMe workspace sign-in',
+      },
+      {
+        src: taskManagementDashboard,
+        alt: 'PlanWithMe project dashboard',
+        caption: 'Workspace // Project overview & recent projects',
+      },
+    ],
   },
   {
     id: 'ai-study-support-agent',
@@ -95,6 +145,28 @@ export const projects = [
     embeddable: false,
     highlight: 'Featured Project',
     image: studySupportPreview,
+    images: [
+      {
+        src: studySupportPreview,
+        alt: 'Study Platform welcome screen',
+        caption: 'Welcome // CS101 Python Tutor overview',
+      },
+      {
+        src: studySupportDashboard,
+        alt: 'Study Platform performance dashboard',
+        caption: 'Dashboard // Quiz performance & score progression',
+      },
+      {
+        src: studySupportQuizzes,
+        alt: 'Study Platform practice quizzes',
+        caption: 'Quizzes // Module diagnostic assessments',
+      },
+      {
+        src: studySupportPlans,
+        alt: 'Study Platform saved study plans',
+        caption: 'Study Plans // Personalized activity tracking',
+      },
+    ],
   },
   {
     id: 'stockflow-lite',
@@ -124,6 +196,13 @@ export const projects = [
     embeddable: false,
     highlight: 'Live Deployment',
     image: stockflowPreview,
+    images: [
+      {
+        src: stockflowPreview,
+        alt: 'StockFlow Lite preview',
+        caption: 'Preview // StockFlow Lite inventory system',
+      },
+    ],
   },
   {
     id: 'hydrolink',

@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import DossierModalShell from './DossierModalShell';
+import ProjectPreviewCarousel from './ProjectPreviewCarousel';
 
 const PROJECT_SECTIONS = [
   { key: 'context', code: '01 // Background & Problem', heading: 'Problem Context' },
@@ -76,16 +77,20 @@ export default function ProjectDossierModal({ project, isOpen, onClose }) {
           </div>
 
           {/* Visual Preview */}
-          {project.image && (
+          {(project.images?.length > 0 || project.image) && (
             <figure className="mb-10 p-2 sm:p-2.5 bg-[#f6f5ee] rounded-[4px] ring-1 ring-inset ring-black/15">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-auto object-cover rounded-[2px]"
+              <ProjectPreviewCarousel
+                key={project.id}
+                images={
+                  project.images?.length
+                    ? project.images
+                    : [{ src: project.image, alt: project.title }]
+                }
+                title={project.title}
+                aspectClass="aspect-[16/10]"
+                compact={false}
+                showCaption
               />
-              <figcaption className="mt-2 font-mono text-[11px] text-black/50 px-1">
-                Preview // Screenshot of {project.title}.
-              </figcaption>
             </figure>
           )}
 

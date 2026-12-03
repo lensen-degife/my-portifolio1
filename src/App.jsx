@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { useDynamicFavicon } from './hooks/useDynamicFavicon';
 import SmoothScroll from './components/SmoothScroll';
 import Navbar from './components/Navbar';
+import CvModal from './components/CvModal';
 import ScrollProgress from './components/ScrollProgress';
 import BackToTop from './components/BackToTop';
 import Footer from './components/Footer';
@@ -15,13 +17,14 @@ import Contact from './sections/Contact';
 
 function AppContent() {
   useDynamicFavicon();
+  const [isCvOpen, setIsCvOpen] = useState(false);
 
   return (
     <div className="relative min-h-screen bg-[#f8f8f3] text-black selection:bg-[#2f5bb8] selection:text-white font-sans">
       <ScrollProgress />
-      <Navbar />
+      <Navbar onOpenCv={() => setIsCvOpen(true)} />
       <main className="relative w-full max-w-full">
-        <Hero />
+        <Hero onOpenCv={() => setIsCvOpen(true)} />
         <Projects />
         <About />
         <Skills />
@@ -32,6 +35,7 @@ function AppContent() {
       </main>
       <Footer />
       <BackToTop />
+      <CvModal isOpen={isCvOpen} onClose={() => setIsCvOpen(false)} />
     </div>
   );
 }

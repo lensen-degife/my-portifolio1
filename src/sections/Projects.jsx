@@ -80,9 +80,11 @@ export default function Projects() {
                 <LiveProjectPreview
                   liveUrl={project.live}
                   fallbackImage={project.image}
+                  fallbackImages={project.images}
                   title={project.title}
                   embeddable={project.embeddable ?? true}
                   fallbackLabel={project.refId || `0${index + 1}`}
+                  autoPlayDelay={index * 650}
                 />
               </div>
 

@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import { ExternalLink, Lock, MousePointerClick } from 'lucide-react';
+import ProjectPreviewCarousel from './ProjectPreviewCarousel';
 
 const DESKTOP_WIDTH = 1280;
 const DESKTOP_HEIGHT = 800;
@@ -77,10 +78,12 @@ function getFallbackPalette(label, title) {
 function LiveProjectPreview({
   liveUrl,
   fallbackImage,
+  fallbackImages,
   title,
   embeddable = true,
   fallbackLabel,
   aspectClass = 'aspect-[16/10]',
+  autoPlayDelay = 0,
   className = '',
 }) {
   const containerRef = useRef(null);
@@ -129,6 +132,12 @@ function LiveProjectPreview({
     return () => observer.disconnect();
   }, [canEmbed, shouldMount]);
 
+  const previewImages = fallbackImages?.length
+    ? fallbackImages
+    : fallbackImage
+      ? [{ src: fallbackImage, alt: title }]
+      : [];
+
   if (!canEmbed) {
     const palette = getFallbackPalette(fallbackLabel, title);
 
@@ -136,13 +145,13 @@ function LiveProjectPreview({
       <div
         className={`relative w-full ${aspectClass} overflow-hidden rounded-[4px] bg-[#f6f5ee] ring-1 ring-inset ring-black/15 ${className}`}
       >
-        {fallbackImage ? (
-          <img
-            src={fallbackImage}
-            alt={title}
-            loading="lazy"
-            draggable={false}
-            className="w-full h-full object-cover select-none transition-transform duration-[600ms] ease-out group-hover:scale-[1.04]"
+        {previewImages.length > 0 ? (
+          <ProjectPreviewCarousel
+            images={previewImages}
+            title={title}
+            aspectClass={aspectClass}
+            initialDelay={autoPlayDelay}
+            compact
           />
         ) : (
           <div className="relative w-full h-full flex flex-col items-center justify-center gap-2 px-3 text-center overflow-hidden">

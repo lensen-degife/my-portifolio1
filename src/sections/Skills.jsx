@@ -6,6 +6,7 @@ import {
   SiHtml5,
   SiCss,
   SiReact,
+  SiNextdotjs,
   SiMysql,
   SiGit,
   SiGithub,
@@ -49,6 +50,7 @@ const skillCategories = [
     title: 'Frontend & Mobile',
     skills: [
       { name: 'React', icon: SiReact },
+      { name: 'Next.js', icon: SiNextdotjs },
       { name: 'React Native', icon: SiReact },
       { name: 'HTML5', icon: SiHtml5 },
       { name: 'CSS3', icon: SiCss },
